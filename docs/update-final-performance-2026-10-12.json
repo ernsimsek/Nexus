@@ -1,0 +1,8 @@
+{
+  "date": "2026-10-12",
+  "command": "npm run benchmark:engine",
+  "fixture": "30 board units, bond/morale/hero/weather/horn; same seed and AI hand",
+  "scorePairMedianMs": 0.004241,
+  "aiDecisionMedianMs": 0.540935,
+  "productionGzipKB": { "mainJS": 128.71, "matchJS": 14.24, "mainCSS": 16.74, "matchCSS": 6.08 }
+}

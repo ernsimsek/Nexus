@@ -1,0 +1,198 @@
+[
+  {
+    "id": "c001",
+    "path": "C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd\\exec-eb3ca7fe-a8a0-4c54-9021-8e6362d1d8d5.png",
+    "prompt": "Use case: stylized-concept. Asset type: square fantasy trading card illustration for NEXUS. Subject: Void Walker, an original armored dimensional monster, jagged obsidian segmented armor, violet energy core, clawed arms, floating through a cosmic rift. Style: polished anime battle-monster card art inspired by the energy and collectible creature aesthetic of Bakugan, entirely original creature design. Dynamic three-quarter pose, readable silhouette centered with generous margin, cinematic rim lighting, purple black cosmic background. Full bleed painting, no card frame, no text, no logo, no watermark.",
+    "tool": "built-in image_gen",
+    "output": "public/art/cards/c001.webp"
+  },
+  {
+    "id": "c002",
+    "path": "C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd\\exec-3631a2f9-b00e-4a7c-98d7-18db7c4643e9.png",
+    "tool": "built-in image_gen",
+    "output": "public/art/cards/c002.webp",
+    "prompt": "Use case: stylized-concept. Asset type: square trading card illustration for NEXUS. Subject: Neon Sentinel, a cyan armored robotic guardian with a massive luminous shield. Style: polished anime battle-monster collectible card art inspired by the dynamic energy of Bakugan, entirely original designs. Dramatic three-quarter composition, single clear central subject with generous margin, saturated elemental palette, cinematic rim lighting, detailed cel-painted materials and atmospheric cosmic arena background. Full bleed illustration, no card border, no lettering, no logo, no watermark."
+  },
+  {
+    "id": "c003",
+    "path": "C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd\\exec-638b3ff8-1fb2-43a8-95d6-32c22044cc1d.png",
+    "tool": "built-in image_gen",
+    "output": "public/art/cards/c003.webp",
+    "prompt": "Use case: stylized-concept. Asset type: square trading card illustration for NEXUS. Subject: Chrono Sage, ancient gold and violet armored owl-like temporal monster surrounded by clock rings. Style: polished anime battle-monster collectible card art inspired by the dynamic energy of Bakugan, entirely original designs. Dramatic three-quarter composition, single clear central subject with generous margin, saturated elemental palette, cinematic rim lighting, detailed cel-painted materials and atmospheric cosmic arena background. Full bleed illustration, no card border, no lettering, no logo, no watermark."
+  },
+  {
+    "id": "c004",
+    "path": "C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd\\exec-d154de3e-97b1-496f-b132-99dc97a1cafe.png",
+    "tool": "built-in image_gen",
+    "output": "public/art/cards/c004.webp",
+    "prompt": "Use case: stylized-concept. Asset type: square trading card illustration for NEXUS. Subject: Spark Wisp, small charming electric yellow floating creature with angular armor and sparks. Style: polished anime battle-monster collectible card art inspired by the dynamic energy of Bakugan, entirely original designs. Dramatic three-quarter composition, single clear central subject with generous margin, saturated elemental palette, cinematic rim lighting, detailed cel-painted materials and atmospheric cosmic arena background. Full bleed illustration, no card border, no lettering, no logo, no watermark."
+  },
+  {
+    "id": "c005",
+    "path": "C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd\\exec-c5e88ecd-32c0-4654-9c4e-ff8900fb0a71.png",
+    "tool": "built-in image_gen",
+    "output": "public/art/cards/c005.webp",
+    "prompt": "Use case: stylized-concept. Asset type: square trading card illustration for NEXUS. Subject: Iron Colossus, towering steel golem with bronze plates and glowing cyan crystal heart. Style: polished anime battle-monster collectible card art inspired by the dynamic energy of Bakugan, entirely original designs. Dramatic three-quarter composition, single clear central subject with generous margin, saturated elemental palette, cinematic rim lighting, detailed cel-painted materials and atmospheric cosmic arena background. Full bleed illustration, no card border, no lettering, no logo, no watermark."
+  },
+  {
+    "id": "c006",
+    "path": "C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd\\exec-09296da1-f48f-465c-8067-1c22210dbdd2.png",
+    "tool": "built-in image_gen",
+    "output": "public/art/cards/c006.webp",
+    "prompt": "Use case: stylized-concept. Asset type: square trading card illustration for NEXUS. Subject: Shadow Dancer, sleek panther-like purple armored stealth monster leaping through smoke. Style: polished anime battle-monster collectible card art inspired by the dynamic energy of Bakugan, entirely original designs. Dramatic three-quarter composition, single clear central subject with generous margin, saturated elemental palette, cinematic rim lighting, detailed cel-painted materials and atmospheric cosmic arena background. Full bleed illustration, no card border, no lettering, no logo, no watermark."
+  },
+  {
+    "id": "c007",
+    "path": "C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd\\exec-58aebff1-1edd-4279-8e9c-a3ea34acb71d.png",
+    "tool": "built-in image_gen",
+    "output": "public/art/cards/c007.webp",
+    "prompt": "Use case: stylized-concept. Asset type: square trading card illustration for NEXUS. Subject: Crystal Weaver, elegant turquoise insectoid creature weaving floating crystalline energy. Style: polished anime battle-monster collectible card art inspired by the dynamic energy of Bakugan, entirely original designs. Dramatic three-quarter composition, single clear central subject with generous margin, saturated elemental palette, cinematic rim lighting, detailed cel-painted materials and atmospheric cosmic arena background. Full bleed illustration, no card border, no lettering, no logo, no watermark."
+  },
+  {
+    "id": "c008",
+    "path": "C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd\\exec-d45901b0-c1dc-445b-92cc-7c06bfcf0f17.png",
+    "tool": "built-in image_gen",
+    "output": "public/art/cards/c008.webp",
+    "prompt": "Use case: stylized-concept. Asset type: square trading card illustration for NEXUS. Subject: Plasma Drake, fierce crimson armored dragon with blue plasma wings. Style: polished anime battle-monster collectible card art inspired by the dynamic energy of Bakugan, entirely original designs. Dramatic three-quarter composition, single clear central subject with generous margin, saturated elemental palette, cinematic rim lighting, detailed cel-painted materials and atmospheric cosmic arena background. Full bleed illustration, no card border, no lettering, no logo, no watermark."
+  },
+  {
+    "id": "c009",
+    "path": "C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd\\exec-c6ddf93a-4951-45b1-a3d4-fd4117fa44c3.png",
+    "tool": "built-in image_gen",
+    "output": "public/art/cards/c009.webp",
+    "prompt": "Use case: stylized-concept. Asset type: square trading card illustration for NEXUS. Subject: Data Phantom, translucent cyan digital ghost creature made of fractured holographic armor. Style: polished anime battle-monster collectible card art inspired by the dynamic energy of Bakugan, entirely original designs. Dramatic three-quarter composition, single clear central subject with generous margin, saturated elemental palette, cinematic rim lighting, detailed cel-painted materials and atmospheric cosmic arena background. Full bleed illustration, no card border, no lettering, no logo, no watermark."
+  },
+  {
+    "id": "c010",
+    "path": "C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd\\exec-a4530464-662a-4454-bb7c-af3e5ff4d793.png",
+    "tool": "built-in image_gen",
+    "output": "public/art/cards/c010.webp",
+    "prompt": "Use case: stylized-concept. Asset type: square trading card illustration for NEXUS. Subject: Quantum Knight, silver blue armored warrior creature with split quantum energy sword. Style: polished anime battle-monster collectible card art inspired by the dynamic energy of Bakugan, entirely original designs. Dramatic three-quarter composition, single clear central subject with generous margin, saturated elemental palette, cinematic rim lighting, detailed cel-painted materials and atmospheric cosmic arena background. Full bleed illustration, no card border, no lettering, no logo, no watermark."
+  },
+  {
+    "id": "c011",
+    "path": "C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd\\exec-c4346630-5605-4a80-b796-8ce4f664ecb4.png",
+    "tool": "built-in image_gen",
+    "output": "public/art/cards/c011.webp",
+    "prompt": "Use case: stylized-concept. Asset type: square trading card illustration for NEXUS. Subject: Nova Priestess, radiant winged cosmic guardian with white gold armor and healing starlight. Style: polished anime battle-monster collectible card art inspired by the dynamic energy of Bakugan, entirely original designs. Dramatic three-quarter composition, single clear central subject with generous margin, saturated elemental palette, cinematic rim lighting, detailed cel-painted materials and atmospheric cosmic arena background. Full bleed illustration, no card border, no lettering, no logo, no watermark."
+  },
+  {
+    "id": "c012",
+    "path": "C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd\\exec-118969cc-d2f9-41c5-9c53-40867d3001a8.png",
+    "tool": "built-in image_gen",
+    "output": "public/art/cards/c012.webp",
+    "prompt": "Use case: stylized-concept. Asset type: square trading card illustration for NEXUS. Subject: Nexus Guardian, massive majestic armored horned guardian with pink crystal shields. Style: polished anime battle-monster collectible card art inspired by the dynamic energy of Bakugan, entirely original designs. Dramatic three-quarter composition, single clear central subject with generous margin, saturated elemental palette, cinematic rim lighting, detailed cel-painted materials and atmospheric cosmic arena background. Full bleed illustration, no card border, no lettering, no logo, no watermark."
+  },
+  {
+    "id": "s001",
+    "path": "C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd\\exec-22e1ab61-7928-4410-bc79-a47d5cc01c7f.png",
+    "tool": "built-in image_gen",
+    "output": "public/art/cards/s001.webp",
+    "prompt": "Use case: stylized-concept. Asset type: square trading card illustration for NEXUS. Subject: Rift Bolt, a brilliant violet lightning bolt tearing through a dimensional rift. Style: polished anime battle-monster collectible card art inspired by the dynamic energy of Bakugan, entirely original designs. Dramatic three-quarter composition, single clear central subject with generous margin, saturated elemental palette, cinematic rim lighting, detailed cel-painted materials and atmospheric cosmic arena background. Full bleed illustration, no card border, no lettering, no logo, no watermark."
+  },
+  {
+    "id": "s002",
+    "path": "C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd\\exec-e5105256-f006-4175-971e-4b919a3e0245.png",
+    "tool": "built-in image_gen",
+    "output": "public/art/cards/s002.webp",
+    "prompt": "Use case: stylized-concept. Asset type: square trading card illustration for NEXUS. Subject: Neural Overload, explosive cyan neural energy branching over a dark battlefield. Style: polished anime battle-monster collectible card art inspired by the dynamic energy of Bakugan, entirely original designs. Dramatic three-quarter composition, single clear central subject with generous margin, saturated elemental palette, cinematic rim lighting, detailed cel-painted materials and atmospheric cosmic arena background. Full bleed illustration, no card border, no lettering, no logo, no watermark."
+  },
+  {
+    "id": "s003",
+    "path": "C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd\\exec-252708a8-9bb5-4eef-833a-8b656ce97942.png",
+    "tool": "built-in image_gen",
+    "output": "public/art/cards/s003.webp",
+    "prompt": "Use case: stylized-concept. Asset type: square trading card illustration for NEXUS. Subject: Dimensional Collapse, fragmented arena falling into a swirling golden dimensional vortex. Style: polished anime battle-monster collectible card art inspired by the dynamic energy of Bakugan, entirely original designs. Dramatic three-quarter composition, single clear central subject with generous margin, saturated elemental palette, cinematic rim lighting, detailed cel-painted materials and atmospheric cosmic arena background. Full bleed illustration, no card border, no lettering, no logo, no watermark."
+  },
+  {
+    "id": "s004",
+    "path": "C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd\\exec-77533039-233d-4661-99d5-fac0378dff41.png",
+    "tool": "built-in image_gen",
+    "output": "public/art/cards/s004.webp",
+    "prompt": "Use case: stylized-concept. Asset type: square trading card illustration for NEXUS. Subject: Energy Drain, green life energy siphoning from a dark crystal into a glowing orb. Style: polished anime battle-monster collectible card art inspired by the dynamic energy of Bakugan, entirely original designs. Dramatic three-quarter composition, single clear central subject with generous margin, saturated elemental palette, cinematic rim lighting, detailed cel-painted materials and atmospheric cosmic arena background. Full bleed illustration, no card border, no lettering, no logo, no watermark."
+  },
+  {
+    "id": "s005",
+    "path": "C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd\\exec-7151536f-fb5d-4e20-a1c9-4524a21242eb.png",
+    "tool": "built-in image_gen",
+    "output": "public/art/cards/s005.webp",
+    "prompt": "Use case: stylized-concept. Asset type: square trading card illustration for NEXUS. Subject: Singularity, ominous black hole swallowing a cosmic arena with vivid pink accretion ring. Style: polished anime battle-monster collectible card art inspired by the dynamic energy of Bakugan, entirely original designs. Dramatic three-quarter composition, single clear central subject with generous margin, saturated elemental palette, cinematic rim lighting, detailed cel-painted materials and atmospheric cosmic arena background. Full bleed illustration, no card border, no lettering, no logo, no watermark."
+  },
+  {
+    "id": "s006",
+    "path": "C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd\\exec-7cdb395d-e9f5-49f7-8691-f6daf86ebe05.png",
+    "tool": "built-in image_gen",
+    "output": "public/art/cards/s006.webp",
+    "prompt": "Use case: stylized-concept. Asset type: square trading card illustration for NEXUS. Subject: Flux Shield, iridescent blue protective energy bubble around a crystal core. Style: polished anime battle-monster collectible card art inspired by the dynamic energy of Bakugan, entirely original designs. Dramatic three-quarter composition, single clear central subject with generous margin, saturated elemental palette, cinematic rim lighting, detailed cel-painted materials and atmospheric cosmic arena background. Full bleed illustration, no card border, no lettering, no logo, no watermark."
+  },
+  {
+    "id": "a001",
+    "path": "C:/Users/Ali/.codex/generated_images/01a12703-b1dc-7481-85a4-fb3bf7b761dd/exec-bb3b7866-562d-47cb-af96-2625f252b5a4.png",
+    "tool": "built-in image_gen",
+    "output": "public/art/cards/a001.webp",
+    "prompt": "Use case: stylized-concept. Asset type: square trading card illustration for NEXUS. Subject: Overclock, red glowing mechanical reactor overheating with orange sparks. Style: polished anime battle-monster collectible card art inspired by the dynamic energy of Bakugan, entirely original designs. Dramatic three-quarter composition, single clear central subject with generous margin, saturated elemental palette, cinematic rim lighting, detailed cel-painted materials and atmospheric cosmic arena background. Full bleed illustration, no card border, no lettering, no logo, no watermark."
+  },
+  {
+    "id": "a002",
+    "path": "C:/Users/Ali/.codex/generated_images/01a12703-b1dc-7481-85a4-fb3bf7b761dd/exec-6a1df5f9-bb87-4eeb-b6cf-19ca4a9e56b1.png",
+    "tool": "built-in image_gen",
+    "output": "public/art/cards/a002.webp",
+    "prompt": "Use case: stylized-concept. Asset type: square trading card illustration for NEXUS. Subject: Phase Walk, armored creature fading into blue spectral dimensional portal. Style: polished anime battle-monster collectible card art inspired by the dynamic energy of Bakugan, entirely original designs. Dramatic three-quarter composition, single clear central subject with generous margin, saturated elemental palette, cinematic rim lighting, detailed cel-painted materials and atmospheric cosmic arena background. Full bleed illustration, no card border, no lettering, no logo, no watermark."
+  },
+  {
+    "id": "a003",
+    "path": "C:/Users/Ali/.codex/generated_images/01a12703-b1dc-7481-85a4-fb3bf7b761dd/exec-8e6fa2e2-429e-406f-9a99-a7dc6157de1e.png",
+    "tool": "built-in image_gen",
+    "output": "public/art/cards/a003.webp",
+    "prompt": "Use case: stylized-concept. Asset type: square trading card illustration for NEXUS. Subject: Nexus Surge, immense cyan crystal radiating powerful golden energy waves. Style: polished anime battle-monster collectible card art inspired by the dynamic energy of Bakugan, entirely original designs. Dramatic three-quarter composition, single clear central subject with generous margin, saturated elemental palette, cinematic rim lighting, detailed cel-painted materials and atmospheric cosmic arena background. Full bleed illustration, no card border, no lettering, no logo, no watermark."
+  },
+  {
+    "id": "a004",
+    "path": "C:/Users/Ali/.codex/generated_images/01a12703-b1dc-7481-85a4-fb3bf7b761dd/exec-e9f33740-a892-40bc-841c-df7457d14c61.png",
+    "tool": "built-in image_gen",
+    "output": "public/art/cards/a004.webp",
+    "prompt": "Use case: stylized-concept. Asset type: square trading card illustration for NEXUS. Subject: Glitch, shattered digital purple crystal with displaced cyan magenta holographic fragments. Style: polished anime battle-monster collectible card art inspired by the dynamic energy of Bakugan, entirely original designs. Dramatic three-quarter composition, single clear central subject with generous margin, saturated elemental palette, cinematic rim lighting, detailed cel-painted materials and atmospheric cosmic arena background. Full bleed illustration, no card border, no lettering, no logo, no watermark."
+  },
+  {
+    "id": "a005",
+    "path": "C:/Users/Ali/.codex/generated_images/01a12703-b1dc-7481-85a4-fb3bf7b761dd/exec-7247c4a9-fac7-44f4-94eb-27b30f90aae7.png",
+    "tool": "built-in image_gen",
+    "output": "public/art/cards/a005.webp",
+    "prompt": "Use case: stylized-concept. Asset type: square trading card illustration for NEXUS. Subject: Echo Strike, two luminous violet claw slashes with mirrored temporal trails. Style: polished anime battle-monster collectible card art inspired by the dynamic energy of Bakugan, entirely original designs. Dramatic three-quarter composition, single clear central subject with generous margin, saturated elemental palette, cinematic rim lighting, detailed cel-painted materials and atmospheric cosmic arena background. Full bleed illustration, no card border, no lettering, no logo, no watermark."
+  },
+  {
+    "id": "e001",
+    "path": "C:/Users/Ali/.codex/generated_images/01a12703-b1dc-7481-85a4-fb3bf7b761dd/exec-1012e7ab-8506-4fff-95f9-d08ac2203a9e.png",
+    "tool": "built-in image_gen",
+    "output": "public/art/cards/e001.webp",
+    "prompt": "Use case: stylized-concept. Asset type: square trading card illustration for NEXUS. Subject: Photon Blade, futuristic silver sword with a luminous cyan energy blade. Style: polished anime battle-monster collectible card art inspired by the dynamic energy of Bakugan, entirely original designs. Dramatic three-quarter composition, single clear central subject with generous margin, saturated elemental palette, cinematic rim lighting, detailed cel-painted materials and atmospheric cosmic arena background. Full bleed illustration, no card border, no lettering, no logo, no watermark."
+  },
+  {
+    "id": "e002",
+    "path": "C:/Users/Ali/.codex/generated_images/01a12703-b1dc-7481-85a4-fb3bf7b761dd/exec-ee0ea8bf-1c4c-4f23-86e5-33f9f7cccab2.png",
+    "tool": "built-in image_gen",
+    "output": "public/art/cards/e002.webp",
+    "prompt": "Use case: stylized-concept. Asset type: square trading card illustration for NEXUS. Subject: Quantum Armor, floating imposing blue silver chest armor with quantum energy seams. Style: polished anime battle-monster collectible card art inspired by the dynamic energy of Bakugan, entirely original designs. Dramatic three-quarter composition, single clear central subject with generous margin, saturated elemental palette, cinematic rim lighting, detailed cel-painted materials and atmospheric cosmic arena background. Full bleed illustration, no card border, no lettering, no logo, no watermark."
+  },
+  {
+    "id": "e003",
+    "path": "C:/Users/Ali/.codex/generated_images/01a12703-b1dc-7481-85a4-fb3bf7b761dd/exec-b8d14e45-7f43-44bd-af30-f714f0a42e8d.png",
+    "tool": "built-in image_gen",
+    "output": "public/art/cards/e003.webp",
+    "prompt": "Use case: stylized-concept. Asset type: square trading card illustration for NEXUS. Subject: Infinity Core, intricate gold spherical reactor with luminous pink infinite energy rings. Style: polished anime battle-monster collectible card art inspired by the dynamic energy of Bakugan, entirely original designs. Dramatic three-quarter composition, single clear central subject with generous margin, saturated elemental palette, cinematic rim lighting, detailed cel-painted materials and atmospheric cosmic arena background. Full bleed illustration, no card border, no lettering, no logo, no watermark."
+  },
+  {
+    "id": "e004",
+    "path": "C:/Users/Ali/.codex/generated_images/01a12703-b1dc-7481-85a4-fb3bf7b761dd/exec-722e09f6-fd38-46e2-8bd2-8959152eee5f.png",
+    "tool": "built-in image_gen",
+    "output": "public/art/cards/e004.webp",
+    "prompt": "Use case: stylized-concept. Asset type: square trading card illustration for NEXUS. Subject: Stasis Helm, angular futuristic silver helmet with icy blue visor and frozen magic. Style: polished anime battle-monster collectible card art inspired by the dynamic energy of Bakugan, entirely original designs. Dramatic three-quarter composition, single clear central subject with generous margin, saturated elemental palette, cinematic rim lighting, detailed cel-painted materials and atmospheric cosmic arena background. Full bleed illustration, no card border, no lettering, no logo, no watermark."
+  },
+  {
+    "id": "e005",
+    "path": "C:/Users/Ali/.codex/generated_images/01a12703-b1dc-7481-85a4-fb3bf7b761dd/exec-138ade55-8b9a-480f-ac46-939e92e6dd75.png",
+    "tool": "built-in image_gen",
+    "output": "public/art/cards/e005.webp",
+    "prompt": "Use case: stylized-concept. Asset type: square trading card illustration for NEXUS. Subject: Plasma Gauntlets, pair of heavy crimson mechanical gauntlets crackling with orange plasma. Style: polished anime battle-monster collectible card art inspired by the dynamic energy of Bakugan, entirely original designs. Dramatic three-quarter composition, single clear central subject with generous margin, saturated elemental palette, cinematic rim lighting, detailed cel-painted materials and atmospheric cosmic arena background. Full bleed illustration, no card border, no lettering, no logo, no watermark."
+  }
+]

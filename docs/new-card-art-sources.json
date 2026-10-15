@@ -1,0 +1,92 @@
+[
+  {
+    "id": "c013",
+    "name": "Ember Pack",
+    "prompt": "Use case: stylized-concept. Asset type: square trading card illustration for NEXUS. Subject: an original crimson armored wolf with molten orange crystal fangs, rushing through volcanic smoke, two distant spectral pack silhouettes. Style: polished anime battle-monster collectible card art inspired by the dynamic energy of Bakugan, entirely original designs. Dramatic three-quarter composition, single clear central subject with generous margin, saturated elemental palette, cinematic rim lighting, detailed cel-painted materials and atmospheric cosmic arena background. Full bleed illustration, no card border, no lettering, no logo, no watermark.",
+    "output_hint": "Generated images are saved to C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd as C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd\\exec-cb0e1288-d86e-4cd7-9718-512380ff2066.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "path": "C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd\\exec-cb0e1288-d86e-4cd7-9718-512380ff2066.png",
+    "tool": "built-in image_gen",
+    "output": "public/art/cards/c013.webp"
+  },
+  {
+    "id": "c014",
+    "name": "Frost Pack",
+    "prompt": "Use case: stylized-concept. Asset type: square trading card illustration for NEXUS. Subject: an original silver blue crystalline snow leopard with icy armor and cyan eyes, leaping through a frozen cosmic forest. Style: polished anime battle-monster collectible card art inspired by the dynamic energy of Bakugan, entirely original designs. Dramatic three-quarter composition, single clear central subject with generous margin, saturated elemental palette, cinematic rim lighting, detailed cel-painted materials and atmospheric cosmic arena background. Full bleed illustration, no card border, no lettering, no logo, no watermark.",
+    "output_hint": "Generated images are saved to C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd as C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd\\exec-377523c1-a911-4731-9865-0b8a42d2a7a9.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "path": "C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd\\exec-377523c1-a911-4731-9865-0b8a42d2a7a9.png",
+    "tool": "built-in image_gen",
+    "output": "public/art/cards/c014.webp"
+  },
+  {
+    "id": "c015",
+    "name": "Storm Lancer",
+    "prompt": "Use case: stylized-concept. Asset type: square trading card illustration for NEXUS. Subject: an original bronze and violet armored dragon knight with a forked lightning lance, charging through a thunder arena. Style: polished anime battle-monster collectible card art inspired by the dynamic energy of Bakugan, entirely original designs. Dramatic three-quarter composition, single clear central subject with generous margin, saturated elemental palette, cinematic rim lighting, detailed cel-painted materials and atmospheric cosmic arena background. Full bleed illustration, no card border, no lettering, no logo, no watermark.",
+    "output_hint": "Generated images are saved to C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd as C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd\\exec-d6be42b7-5352-4074-852b-7d542ce9c434.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "path": "C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd\\exec-d6be42b7-5352-4074-852b-7d542ce9c434.png",
+    "tool": "built-in image_gen",
+    "output": "public/art/cards/c015.webp"
+  },
+  {
+    "id": "c016",
+    "name": "Siege Twins",
+    "prompt": "Use case: stylized-concept. Asset type: square trading card illustration for NEXUS. Subject: an original massive emerald mechanical beetle artillery creature with paired shoulder cannons and interlocking armor, glowing siege arena. Style: polished anime battle-monster collectible card art inspired by the dynamic energy of Bakugan, entirely original designs. Dramatic three-quarter composition, single clear central subject with generous margin, saturated elemental palette, cinematic rim lighting, detailed cel-painted materials and atmospheric cosmic arena background. Full bleed illustration, no card border, no lettering, no logo, no watermark.",
+    "output_hint": "Generated images are saved to C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd as C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd\\exec-e589bab2-25ba-47fb-9089-536e972b114b.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "path": "C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd\\exec-e589bab2-25ba-47fb-9089-536e972b114b.png",
+    "tool": "built-in image_gen",
+    "output": "public/art/cards/c016.webp"
+  },
+  {
+    "id": "c017",
+    "name": "Dawn Medic",
+    "prompt": "Use case: stylized-concept. Asset type: square trading card illustration for NEXUS. Subject: an original white and golden armored phoenix healer with radiant wing crystals, weaving a luminous restoration sphere in a celestial arena. Style: polished anime battle-monster collectible card art inspired by the dynamic energy of Bakugan, entirely original designs. Dramatic three-quarter composition, single clear central subject with generous margin, saturated elemental palette, cinematic rim lighting, detailed cel-painted materials and atmospheric cosmic arena background. Full bleed illustration, no card border, no lettering, no logo, no watermark.",
+    "output_hint": "Generated images are saved to C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd as C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd\\exec-59fe1170-3f8d-478b-bbe1-57e8c75109a3.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "path": "C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd\\exec-59fe1170-3f8d-478b-bbe1-57e8c75109a3.png",
+    "tool": "built-in image_gen",
+    "output": "public/art/cards/c017.webp"
+  },
+  {
+    "id": "c018",
+    "name": "Aether Scout",
+    "prompt": "Use case: stylized-concept. Asset type: square trading card illustration for NEXUS. Subject: an original sleek turquoise chameleon robotic spy with a transparent holographic cloak, perched over a futuristic siege battlefield. Style: polished anime battle-monster collectible card art inspired by the dynamic energy of Bakugan, entirely original designs. Dramatic three-quarter composition, single clear central subject with generous margin, saturated elemental palette, cinematic rim lighting, detailed cel-painted materials and atmospheric cosmic arena background. Full bleed illustration, no card border, no lettering, no logo, no watermark.",
+    "output_hint": "Generated images are saved to C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd as C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd\\exec-89a519c8-7ec1-45e4-a79c-2a5ac10e3ea5.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "path": "C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd\\exec-89a519c8-7ec1-45e4-a79c-2a5ac10e3ea5.png",
+    "tool": "built-in image_gen",
+    "output": "public/art/cards/c018.webp"
+  },
+  {
+    "id": "c019",
+    "name": "Eclipse Phoenix",
+    "prompt": "Use case: stylized-concept. Asset type: square trading card illustration for NEXUS. Subject: an original majestic black and golden phoenix dragon with a solar eclipse halo and luminous feathered armored wings, cosmic sky. Style: polished anime battle-monster collectible card art inspired by the dynamic energy of Bakugan, entirely original designs. Dramatic three-quarter composition, single clear central subject with generous margin, saturated elemental palette, cinematic rim lighting, detailed cel-painted materials and atmospheric cosmic arena background. Full bleed illustration, no card border, no lettering, no logo, no watermark.",
+    "output_hint": "Generated images are saved to C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd as C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd\\exec-0943898e-14c7-482c-8baa-732b9e2eb34a.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "path": "C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd\\exec-0943898e-14c7-482c-8baa-732b9e2eb34a.png",
+    "tool": "built-in image_gen",
+    "output": "public/art/cards/c019.webp"
+  },
+  {
+    "id": "c020",
+    "name": "Sun Warden",
+    "prompt": "Use case: stylized-concept. Asset type: square trading card illustration for NEXUS. Subject: an original amber armored lion guardian holding a translucent sun dome against a blizzard, warm amber light meeting blue storm. Style: polished anime battle-monster collectible card art inspired by the dynamic energy of Bakugan, entirely original designs. Dramatic three-quarter composition, single clear central subject with generous margin, saturated elemental palette, cinematic rim lighting, detailed cel-painted materials and atmospheric cosmic arena background. Full bleed illustration, no card border, no lettering, no logo, no watermark.",
+    "output_hint": "Generated images are saved to C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd as C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd\\exec-40053955-2bfe-494b-9041-90243e1fbf6b.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "path": "C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd\\exec-40053955-2bfe-494b-9041-90243e1fbf6b.png",
+    "tool": "built-in image_gen",
+    "output": "public/art/cards/c020.webp"
+  },
+  {
+    "id": "s007",
+    "name": "Disruption Pulse",
+    "prompt": "Use case: stylized-concept. Asset type: square trading card illustration for NEXUS. Subject: an original floating fractured violet command horn artifact shattered by a teal electromagnetic pulse, dramatic cosmic energy spiral. Style: polished anime battle-monster collectible card art inspired by the dynamic energy of Bakugan, entirely original designs. Dramatic three-quarter composition, single clear central subject with generous margin, saturated elemental palette, cinematic rim lighting, detailed cel-painted materials and atmospheric cosmic arena background. Full bleed illustration, no card border, no lettering, no logo, no watermark.",
+    "output_hint": "Generated images are saved to C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd as C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd\\exec-9b93356d-4cd9-4ad9-8c71-b9c348dedb42.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "path": "C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd\\exec-9b93356d-4cd9-4ad9-8c71-b9c348dedb42.png",
+    "tool": "built-in image_gen",
+    "output": "public/art/cards/s007.webp"
+  },
+  {
+    "id": "a006",
+    "name": "Row Inferno",
+    "prompt": "Use case: stylized-concept. Asset type: square trading card illustration for NEXUS. Subject: an original huge crimson phoenix shaped flame wave sweeping through a futuristic battlefield row, dramatic gold embers and dark violet sky. Style: polished anime battle-monster collectible card art inspired by the dynamic energy of Bakugan, entirely original designs. Dramatic three-quarter composition, single clear central subject with generous margin, saturated elemental palette, cinematic rim lighting, detailed cel-painted materials and atmospheric cosmic arena background. Full bleed illustration, no card border, no lettering, no logo, no watermark.",
+    "output_hint": "Generated images are saved to C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd as C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd\\exec-a8e39e8a-20ce-4549-b09f-ed49abc774d0.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+    "path": "C:\\Users\\Ali\\.codex\\generated_images\\01a12703-b1dc-7481-85a4-fb3bf7b761dd\\exec-a8e39e8a-20ce-4549-b09f-ed49abc774d0.png",
+    "tool": "built-in image_gen",
+    "output": "public/art/cards/a006.webp"
+  }
+]

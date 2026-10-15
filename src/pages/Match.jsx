@@ -1,534 +1,62 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Swords, Heart, Zap, RotateCcw, Clock, SkipForward, Eye } from 'lucide-react';
-import GameCard from '@/components/game/GameCard';
-import GlassPanel from '@/components/game/GlassPanel';
-import CardInspectModal from '@/components/game/CardInspectModal';
-import ParticleField from '@/components/game/ParticleField';
-import { ALL_CARDS, getOwnedCards } from '@/lib/gameData';
-import { Link } from 'react-router-dom';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { BookOpen } from 'lucide-react';
+import PageShell from '@/components/game/PageShell';
+import BattleArena from '@/components/game/BattleArena';
+import BattleGuide from '@/components/game/BattleGuide';
+import { useLocale } from '@/i18n/LocaleProvider';
+import { useGameSession } from '@/game/session/useGameSession';
+import { completeTutorial, hasCompletedTutorial } from '@/game/session/tutorialStorage';
+import { recordMatch } from '@/game/session/matchHistory';
+import { loadDecks } from '@/game/session/deckStorage';
+import { getMatchSummary } from '@/game/domain/engine';
+import { SAMPLE_DECKS } from '@/lib/gameData';
 
-function shuffleArray(arr) {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
-const STARTING_HEALTH = 30;
-const STARTING_MANA = 1;
-const MAX_MANA = 10;
-const HAND_SIZE = 4;
-
+const primary = 'rounded-xl bg-nexus-cyan px-5 py-3 text-sm font-bold text-black hover:brightness-110 disabled:opacity-40';
+const secondary = 'rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-sm hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-nexus-cyan';
 export default function Match() {
-  const [gameState, setGameState] = useState('menu'); // menu, playing, victory, defeat
-  const [playerHealth, setPlayerHealth] = useState(STARTING_HEALTH);
-  const [opponentHealth, setOpponentHealth] = useState(STARTING_HEALTH);
-  const [playerMana, setPlayerMana] = useState(STARTING_MANA);
-  const [maxMana, setMaxMana] = useState(STARTING_MANA);
-  const [turn, setTurn] = useState(1);
-  const [isPlayerTurn, setIsPlayerTurn] = useState(true);
-  const [hand, setHand] = useState([]);
-  const [opponentHand, setOpponentHand] = useState(3);
-  const [battlefield, setBattlefield] = useState([]);
-  const [opponentField, setOpponentField] = useState([]);
-  const [deck, setDeck] = useState([]);
-  const [graveyard, setGraveyard] = useState([]);
-  const [log, setLog] = useState([]);
-  const [inspectCard, setInspectCard] = useState(null);
-  const [selectedAttacker, setSelectedAttacker] = useState(null);
-  const [drawAnimation, setDrawAnimation] = useState(false);
-
-  const addLog = useCallback((msg) => {
-    setLog(prev => [{ text: msg, time: Date.now() }, ...prev].slice(0, 20));
-  }, []);
-
-  function startGame() {
-    const owned = getOwnedCards();
-    const shuffled = shuffleArray(owned);
-    const startHand = shuffled.slice(0, HAND_SIZE);
-    const remaining = shuffled.slice(HAND_SIZE);
-
-    setGameState('playing');
-    setPlayerHealth(STARTING_HEALTH);
-    setOpponentHealth(STARTING_HEALTH);
-    setPlayerMana(STARTING_MANA);
-    setMaxMana(STARTING_MANA);
-    setTurn(1);
-    setIsPlayerTurn(true);
-    setHand(startHand);
-    setOpponentHand(3);
-    setBattlefield([]);
-    setOpponentField(generateOpponentField());
-    setDeck(remaining);
-    setGraveyard([]);
-    setLog([{ text: 'Game started. Your turn.', time: Date.now() }]);
-    setSelectedAttacker(null);
-  }
-
-  function generateOpponentField() {
-    const aiCards = shuffleArray(ALL_CARDS.filter(c => c.type === 'character')).slice(0, 2);
-    return aiCards.map(c => ({ ...c, currentHealth: c.health, canAttack: false }));
-  }
-
-  function playCard(card, index) {
-    if (!isPlayerTurn) return;
-    if (card.cost > playerMana) {
-      addLog(`Not enough mana for ${card.name}.`);
-      return;
-    }
-
-    setPlayerMana(prev => prev - card.cost);
-    setHand(prev => prev.filter((_, i) => i !== index));
-
-    if (card.type === 'character') {
-      setBattlefield(prev => [...prev, { ...card, currentHealth: card.health, canAttack: false }]);
-      addLog(`Summoned ${card.name}.`);
-    } else if (card.type === 'spell') {
-      // Spell: deal damage to random opponent or opponent's field
-      const dmg = card.cost + 1;
-      if (opponentField.length > 0 && Math.random() > 0.4) {
-        setOpponentField(prev => {
-          const target = Math.floor(Math.random() * prev.length);
-          const updated = [...prev];
-          updated[target] = { ...updated[target], currentHealth: updated[target].currentHealth - dmg };
-          if (updated[target].currentHealth <= 0) {
-            addLog(`${card.name} destroyed ${updated[target].name}!`);
-            return updated.filter((_, i) => i !== target);
-          }
-          addLog(`${card.name} dealt ${dmg} damage to ${updated[target].name}.`);
-          return updated;
-        });
-      } else {
-        setOpponentHealth(prev => Math.max(0, prev - dmg));
-        addLog(`${card.name} dealt ${dmg} damage to opponent.`);
-      }
-      setGraveyard(prev => [...prev, card]);
-    } else if (card.type === 'ability' || card.type === 'equipment') {
-      // Buff a random friendly character
-      if (battlefield.length > 0) {
-        setBattlefield(prev => {
-          const target = Math.floor(Math.random() * prev.length);
-          const buff = card.type === 'equipment' ? { attack: (card.attack || 0), health: (card.health || 0) } : { attack: 2, health: 1 };
-          const updated = [...prev];
-          updated[target] = {
-            ...updated[target],
-            attack: updated[target].attack + buff.attack,
-            currentHealth: updated[target].currentHealth + buff.health,
-            health: updated[target].health + buff.health,
-          };
-          addLog(`${card.name} buffed ${updated[target].name} (+${buff.attack}/+${buff.health}).`);
-          return updated;
-        });
-      } else {
-        addLog(`${card.name} had no target.`);
-      }
-      setGraveyard(prev => [...prev, card]);
-    }
-  }
-
-  function attackWith(fieldIndex) {
-    if (!isPlayerTurn) return;
-    const attacker = battlefield[fieldIndex];
-    if (!attacker || !attacker.canAttack) return;
-
-    if (selectedAttacker === fieldIndex) {
-      setSelectedAttacker(null);
-      return;
-    }
-    setSelectedAttacker(fieldIndex);
-  }
-
-  function attackTarget(targetType, targetIndex) {
-    if (selectedAttacker === null) return;
-    const attacker = battlefield[selectedAttacker];
-
-    if (targetType === 'face') {
-      setOpponentHealth(prev => {
-        const next = Math.max(0, prev - attacker.attack);
-        addLog(`${attacker.name} attacks opponent for ${attacker.attack} damage.`);
-        return next;
-      });
-    } else {
-      const target = opponentField[targetIndex];
-      setOpponentField(prev => {
-        const updated = [...prev];
-        updated[targetIndex] = { ...updated[targetIndex], currentHealth: updated[targetIndex].currentHealth - attacker.attack };
-        if (updated[targetIndex].currentHealth <= 0) {
-          addLog(`${attacker.name} destroyed ${target.name}!`);
-          return updated.filter((_, i) => i !== targetIndex);
-        }
-        addLog(`${attacker.name} dealt ${attacker.attack} to ${target.name}.`);
-        return updated;
-      });
-      // Counter-attack
-      setBattlefield(prev => {
-        const updated = [...prev];
-        if (updated[selectedAttacker]) {
-          updated[selectedAttacker] = { ...updated[selectedAttacker], currentHealth: updated[selectedAttacker].currentHealth - (target?.attack || 0) };
-          if (updated[selectedAttacker].currentHealth <= 0) {
-            addLog(`${attacker.name} was destroyed by ${target?.name || 'opponent'}.`);
-            setGraveyard(g => [...g, updated[selectedAttacker]]);
-            return updated.filter((_, i) => i !== selectedAttacker);
-          }
-        }
-        return updated;
-      });
-    }
-
-    setBattlefield(prev => prev.map((c, i) => i === selectedAttacker ? { ...c, canAttack: false } : c));
-    setSelectedAttacker(null);
-  }
-
-  function endTurn() {
-    setIsPlayerTurn(false);
-    addLog('Turn ended. Opponent\'s turn...');
-
-    setTimeout(() => {
-      // Opponent attacks
-      opponentField.forEach(opp => {
-        if (battlefield.length > 0 && Math.random() > 0.5) {
-          const targetIdx = Math.floor(Math.random() * battlefield.length);
-          setBattlefield(prev => {
-            const updated = [...prev];
-            if (updated[targetIdx]) {
-              updated[targetIdx] = { ...updated[targetIdx], currentHealth: updated[targetIdx].currentHealth - opp.attack };
-              if (updated[targetIdx].currentHealth <= 0) {
-                addLog(`${opp.name} destroyed your ${updated[targetIdx].name}!`);
-                setGraveyard(g => [...g, updated[targetIdx]]);
-                return updated.filter((_, i) => i !== targetIdx);
-              }
-              addLog(`${opp.name} dealt ${opp.attack} to your ${updated[targetIdx].name}.`);
-            }
-            return updated;
-          });
-        } else {
-          const dmg = opp.attack;
-          setPlayerHealth(prev => Math.max(0, prev - dmg));
-          addLog(`${opp.name} attacks you for ${dmg} damage.`);
-        }
-      });
-
-      // Opponent summons
-      if (opponentField.length < 4 && Math.random() > 0.4) {
-        const newCard = shuffleArray(ALL_CARDS.filter(c => c.type === 'character')).slice(0, 1)[0];
-        if (newCard) {
-          setOpponentField(prev => [...prev, { ...newCard, currentHealth: newCard.health, canAttack: false }]);
-          addLog(`Opponent summoned ${newCard.name}.`);
-          setOpponentHand(prev => Math.max(0, prev - 1));
-        }
-      }
-
-      setTimeout(() => {
-        // Start new player turn
-        setTurn(prev => prev + 1);
-        setMaxMana(prev => Math.min(MAX_MANA, prev + 1));
-        setPlayerMana(Math.min(MAX_MANA, maxMana + 1));
-        setBattlefield(prev => prev.map(c => ({ ...c, canAttack: true })));
-        setIsPlayerTurn(true);
-
-        // Draw a card
-        setDeck(prev => {
-          if (prev.length > 0) {
-            const drawn = prev[0];
-            setHand(h => [...h, drawn]);
-            addLog(`Drew ${drawn.name}.`);
-            setDrawAnimation(true);
-            setTimeout(() => setDrawAnimation(false), 600);
-            return prev.slice(1);
-          }
-          return prev;
-        });
-
-        addLog('Your turn.');
-      }, 1200);
-    }, 1000);
-  }
-
-  // Check win/loss
+  const { t, locale } = useLocale();
+  const say = (tr, en) => locale === 'tr' ? tr : en;
+  const location = useLocation();
+  const { state, start, dispatch, concede, error } = useGameSession();
+  const [menuError, setMenuError] = useState('');
+  const [showGuide, setShowGuide] = useState(() => !hasCompletedTutorial());
+  const availableDecks = useMemo(() => loadDecks(), []);
+  const [chosenDeckId, setChosenDeckId] = useState('template:d003');
+  const [opponentDeckId, setOpponentDeckId] = useState('d004');
+  const deck = location.state?.deck || SAMPLE_DECKS.find(d => 'template:' + d.id === chosenDeckId) || availableDecks.find(d => d.id === chosenDeckId) || SAMPLE_DECKS[2];
+  const opponentDeck = SAMPLE_DECKS.find(d => d.id === opponentDeckId) || SAMPLE_DECKS[3];
   useEffect(() => {
-    if (gameState !== 'playing') return;
-    if (opponentHealth <= 0) setGameState('victory');
-    if (playerHealth <= 0) setGameState('defeat');
-  }, [playerHealth, opponentHealth, gameState]);
-
-  // Menu screen
-  if (gameState === 'menu') {
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center relative overflow-hidden">
-        <ParticleField count={30} color="#a855f7" />
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-nexus-violet/5 rounded-full blur-3xl" />
-
-        <motion.div
-          className="relative z-10 text-center"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-        >
-          <h1 className="text-4xl md:text-5xl font-display font-black text-foreground mb-3">BATTLE ARENA</h1>
-          <p className="text-muted-foreground font-body mb-8">Enter the Nexus and prove your worth.</p>
-
-          <div className="flex flex-col gap-3 items-center">
-            <button
-              onClick={startGame}
-              className="px-10 py-4 bg-gradient-to-r from-nexus-cyan to-nexus-violet rounded-xl font-display font-bold text-sm tracking-wider text-white hover:opacity-90 transition-opacity flex items-center gap-3"
-            >
-              <Swords className="w-5 h-5" />
-              START BATTLE
-            </button>
-            <Link
-              to="/decks"
-              className="px-8 py-3 bg-white/[0.04] border border-white/10 rounded-xl font-body text-sm text-foreground hover:bg-white/[0.08] transition-colors"
-            >
-              Edit Decks
-            </Link>
-            <Link to="/" className="text-xs text-muted-foreground hover:text-foreground font-body mt-2 transition-colors">
-              Back to Home
-            </Link>
-          </div>
-        </motion.div>
-      </div>
-    );
+    if (state?.status !== 'finished') return;
+    const summary = getMatchSummary(state);
+    recordMatch({ id: state.matchId, ruleset: 'nexus-rounds', result: summary.result, playedAt: new Date().toISOString(),
+      deckId: deck.id, deckName: deck.name, turns: summary.turns, cardsPlayed: summary.cardsPlayed, rounds: summary.rounds });
+  }, [state, deck.id, deck.name]);
+  function begin() {
+    try { start(deck.cards, opponentDeck.cards); setMenuError(''); }
+    catch (e) { setMenuError(e.message); }
   }
-
-  // Victory / Defeat
-  if (gameState === 'victory' || gameState === 'defeat') {
-    const isVictory = gameState === 'victory';
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center relative overflow-hidden">
-        <ParticleField count={60} color={isVictory ? '#22d3ee' : '#ef4444'} />
-
-        <motion.div
-          className="relative z-10 text-center"
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ type: 'spring', stiffness: 150, damping: 15 }}
-        >
-          <motion.div
-            className={`text-6xl md:text-8xl font-display font-black mb-4 ${isVictory ? 'bg-gradient-to-r from-nexus-cyan to-nexus-emerald bg-clip-text text-transparent' : 'text-red-500'}`}
-            animate={{ scale: [1, 1.05, 1] }}
-            transition={{ repeat: Infinity, duration: 2 }}
-          >
-            {isVictory ? 'VICTORY' : 'DEFEAT'}
-          </motion.div>
-          <p className="text-muted-foreground font-body mb-6">
-            {isVictory ? 'You dominated the Nexus!' : 'The Nexus has claimed you.'}
-          </p>
-          <p className="text-xs text-muted-foreground font-body mb-8">
-            Turns: {turn} | Cards played: {graveyard.length + battlefield.length}
-          </p>
-          <div className="flex gap-3 justify-center">
-            <button
-              onClick={startGame}
-              className="px-8 py-3 bg-gradient-to-r from-nexus-cyan to-nexus-violet rounded-xl font-display font-bold text-sm text-white hover:opacity-90 transition-opacity"
-            >
-              Play Again
-            </button>
-            <Link
-              to="/"
-              className="px-8 py-3 bg-white/[0.04] border border-white/10 rounded-xl font-body text-sm text-foreground hover:bg-white/[0.08] transition-colors"
-            >
-              Home
-            </Link>
-          </div>
-        </motion.div>
-      </div>
-    );
-  }
-
-  // Game Board
-  return (
-    <div className="h-screen bg-background flex flex-col relative overflow-hidden select-none">
-      {/* Background effects */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-nexus-violet/3 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-nexus-cyan/3 rounded-full blur-3xl" />
-      </div>
-
-      {/* Top Bar */}
-      <div className="relative z-10 flex items-center justify-between px-4 py-2 bg-black/40 backdrop-blur-xl border-b border-white/[0.04]">
-        <Link to="/" className="text-xs font-display text-muted-foreground hover:text-foreground transition-colors">← EXIT</Link>
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1 text-xs font-body text-muted-foreground">
-            <Clock className="w-3 h-3" />
-            Turn {turn}
-          </div>
-          <div className={`px-3 py-1 rounded-full text-xs font-display font-bold ${isPlayerTurn ? 'bg-nexus-cyan/15 text-nexus-cyan' : 'bg-red-500/15 text-red-400'}`}>
-            {isPlayerTurn ? 'YOUR TURN' : 'OPPONENT'}
-          </div>
+  const guide = showGuide && <BattleGuide onClose={() => { completeTutorial(); setShowGuide(false); }} />;
+  if (state) return <><BattleArena key={state.matchId} state={state} dispatch={dispatch} concede={concede} begin={begin} deck={deck} opponentDeck={opponentDeck} onGuide={() => setShowGuide(true)} error={error} />{guide}</>;
+  return <PageShell title="NEXUS · Round strategy" subtitle="One card per turn. Win two rounds. Save your hand.">
+    <div className="mx-auto max-w-6xl space-y-4">
+      <div className="flex items-center justify-between gap-2"><span className="text-xs text-muted-foreground">{deck.name} · {say('20 kart · 10 kartlık açılış eli', '20 cards · 10-card opening hand')}</span><button className={secondary} onClick={() => setShowGuide(true)}><BookOpen className="mr-2 inline h-4 w-4" />{say('Nasıl oynanır?', 'How to play')}</button></div>
+      <div className="rounded-2xl border border-nexus-cyan/25 bg-card p-6 md:p-10">
+        <div className="text-xs uppercase tracking-widest text-nexus-cyan">{say('Gwent esintili · savaş masası', 'Gwent inspired · battle table')}</div>
+        <h2 className="mt-3 text-2xl font-display font-bold">{say('En yüksek güç kazanır.', 'The highest strength wins.')}</h2>
+        <p className="mt-3 max-w-2xl text-muted-foreground">{say('Sırayla birer kart oynayın. Kartlar üç hatta güç toplar. İkiniz de pas geçince yüksek toplam raundu kazanır. İki raund kazanan maçı alır.', 'Take turns playing one card. Units add strength to three rows. When both players pass, the higher total wins the round. Win two rounds to win the match.')}</p>
+        <div className="my-6 grid gap-3 sm:grid-cols-3">{[
+          [say('1 · Kartı yerleştir', '1 · Place a card'), say('Kartı uygun hatta sürükle veya seçip vurgulanan alana dokun.', 'Drag a card to a valid row, or select it and tap a highlighted destination.')],
+          [say('2 · Gücü karşılaştır', '2 · Compare strength'), say('Yakın + menzilli + kuşatma = toplam puanın.', 'Close + ranged + siege = your total score.')],
+          [say('3 · Zamanında pas geç', '3 · Pass wisely'), say('Kartların sonraki raunda kalır. Her şeyi ilk raundda harcama.', 'Your remaining hand carries over. Do not spend everything in round one.')],
+        ].map(([title, body]) => <div key={title} className="rounded-xl bg-white/5 p-4"><h3 className="font-bold">{title}</h3><p className="mt-2 text-sm text-muted-foreground">{body}</p></div>)}</div>
+        <div className="mb-5 grid gap-3 sm:grid-cols-2">
+          {!location.state?.deck && <label className="text-sm">{say('Desten', 'Your deck')}<select className="mt-2 w-full rounded-xl border border-white/20 bg-background p-3" value={chosenDeckId} onChange={e => setChosenDeckId(e.target.value)}><optgroup label={say('Hazır stratejiler', 'Ready strategies')}>{SAMPLE_DECKS.map(d => <option key={d.id} value={'template:' + d.id}>{d.name}</option>)}</optgroup><optgroup label={say('Kaydedilen desteler', 'Saved decks')}>{availableDecks.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}</optgroup></select></label>}
+          <label className="text-sm">{say('Rakip stratejisi', 'Opponent strategy')}<select className="mt-2 w-full rounded-xl border border-white/20 bg-background p-3" value={opponentDeckId} onChange={e => setOpponentDeckId(e.target.value)}>{SAMPLE_DECKS.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}</select></label>
         </div>
-        <div className="text-xs font-body text-muted-foreground">Deck: {deck.length}</div>
+        <div className="flex flex-wrap gap-3"><button className={primary} onClick={begin}>{say('Maçı başlat', 'Start match')}</button><Link className={secondary} to="/decks">{say('Deste düzenle', 'Edit deck')}</Link></div>
       </div>
-
-      {/* Opponent Area */}
-      <div className="relative z-10 px-4 py-3 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center">
-            <span className="text-sm font-display font-bold text-red-400">AI</span>
-          </div>
-          <div>
-            <div className="text-sm font-body text-foreground">Nexus AI</div>
-            <div className="flex items-center gap-2">
-              <Heart className="w-3 h-3 text-red-400" />
-              <span className="text-xs font-display font-bold text-red-400">{opponentHealth}</span>
-              <span className="text-xs text-muted-foreground font-body">| {opponentHand} cards</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Opponent Field */}
-      <div className="relative z-10 flex-1 flex items-center justify-center px-4" onClick={() => selectedAttacker !== null && attackTarget('face')}>
-        <div className="flex gap-3 justify-center flex-wrap">
-          {opponentField.map((card, i) => (
-            <motion.div
-              key={`opp-${card.id}-${i}`}
-              className={`relative ${selectedAttacker !== null ? 'cursor-crosshair' : ''}`}
-              onClick={(e) => {
-                e.stopPropagation();
-                if (selectedAttacker !== null) attackTarget('field', i);
-              }}
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-            >
-              <GameCard card={{ ...card, health: card.currentHealth }} size="sm" interactive={false} />
-              {/* Health overlay */}
-              <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 flex items-center gap-1 bg-black/70 rounded-full px-2 py-0.5">
-                <span className="text-[10px] font-display text-red-400">⚔{card.attack}</span>
-                <span className="text-[10px] font-display text-green-400">♥{card.currentHealth}</span>
-              </div>
-              {selectedAttacker !== null && (
-                <div className="absolute inset-0 rounded-xl border-2 border-red-500/50 bg-red-500/10 flex items-center justify-center">
-                  <Swords className="w-5 h-5 text-red-400" />
-                </div>
-              )}
-            </motion.div>
-          ))}
-          {opponentField.length === 0 && (
-            <div className="text-xs text-muted-foreground/30 font-body">No opponent units</div>
-          )}
-        </div>
-      </div>
-
-      {/* Divider */}
-      <div className="relative z-10 flex items-center justify-center py-1">
-        <div className="w-2/3 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-        {selectedAttacker !== null && (
-          <button
-            onClick={() => attackTarget('face')}
-            className="absolute px-4 py-1.5 bg-red-500/15 border border-red-500/25 rounded-full text-xs font-display text-red-400 hover:bg-red-500/25 transition-colors"
-          >
-            Attack Face
-          </button>
-        )}
-      </div>
-
-      {/* Player Field */}
-      <div className="relative z-10 flex-1 flex items-center justify-center px-4">
-        <div className="flex gap-3 justify-center flex-wrap">
-          {battlefield.map((card, i) => (
-            <motion.div
-              key={`own-${card.id}-${i}`}
-              className={`relative ${card.canAttack && isPlayerTurn ? 'cursor-pointer' : ''} ${selectedAttacker === i ? 'ring-2 ring-nexus-cyan rounded-xl' : ''}`}
-              onClick={() => card.canAttack && isPlayerTurn && attackWith(i)}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-            >
-              <GameCard card={{ ...card, health: card.currentHealth }} size="sm" interactive={false} />
-              <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 flex items-center gap-1 bg-black/70 rounded-full px-2 py-0.5">
-                <span className="text-[10px] font-display text-red-400">⚔{card.attack}</span>
-                <span className="text-[10px] font-display text-green-400">♥{card.currentHealth}</span>
-              </div>
-              {card.canAttack && isPlayerTurn && (
-                <div className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-nexus-cyan animate-pulse" />
-              )}
-            </motion.div>
-          ))}
-          {battlefield.length === 0 && (
-            <div className="text-xs text-muted-foreground/30 font-body">Play character cards here</div>
-          )}
-        </div>
-      </div>
-
-      {/* Player Info + Hand */}
-      <div className="relative z-10 bg-black/40 backdrop-blur-xl border-t border-white/[0.04]">
-        {/* Player stats bar */}
-        <div className="flex items-center justify-between px-4 py-2">
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1">
-              <Heart className="w-4 h-4 text-green-400" />
-              <span className="text-sm font-display font-bold text-green-400">{playerHealth}</span>
-            </div>
-            <div className="flex items-center gap-1">
-              {Array.from({ length: MAX_MANA }, (_, i) => (
-                <div
-                  key={i}
-                  className={`w-3 h-3 rounded-full border ${i < playerMana ? 'bg-nexus-cyan border-nexus-cyan' : 'bg-transparent border-white/10'}`}
-                />
-              ))}
-              <span className="text-xs font-display text-nexus-cyan ml-1">{playerMana}/{maxMana}</span>
-            </div>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-muted-foreground font-body">Grave: {graveyard.length}</span>
-            {isPlayerTurn && (
-              <button
-                onClick={endTurn}
-                className="px-4 py-2 bg-gradient-to-r from-nexus-violet to-nexus-magenta rounded-lg font-display font-bold text-xs text-white hover:opacity-90 transition-opacity flex items-center gap-1.5"
-              >
-                <SkipForward className="w-3 h-3" />
-                END TURN
-              </button>
-            )}
-          </div>
-        </div>
-
-        {/* Hand */}
-        <div className="flex items-center justify-center gap-2 px-4 pb-4 pt-1 overflow-x-auto">
-          <AnimatePresence>
-            {hand.map((card, i) => (
-              <motion.div
-                key={`hand-${card.id}-${i}`}
-                initial={{ opacity: 0, y: 40, rotateZ: -5 }}
-                animate={{ opacity: 1, y: 0, rotateZ: 0 }}
-                exit={{ opacity: 0, y: -40, scale: 0.8 }}
-                transition={{ type: 'spring', stiffness: 200, damping: 15 }}
-                className={`flex-shrink-0 ${card.cost <= playerMana && isPlayerTurn ? '' : 'opacity-50'}`}
-              >
-                <GameCard
-                  card={card}
-                  size="sm"
-                  onClick={() => {
-                    if (isPlayerTurn && card.cost <= playerMana) playCard(card, i);
-                  }}
-                />
-              </motion.div>
-            ))}
-          </AnimatePresence>
-          {hand.length === 0 && (
-            <div className="text-xs text-muted-foreground/30 font-body py-4">No cards in hand</div>
-          )}
-        </div>
-      </div>
-
-      {/* Match Log - bottom right floating */}
-      <div className="absolute bottom-32 right-3 z-20 w-48 max-h-32 overflow-y-auto hidden md:block">
-        <div className="space-y-0.5">
-          {log.slice(0, 5).map((entry, i) => (
-            <motion.div
-              key={entry.time + i}
-              className="text-[10px] text-muted-foreground/50 font-body px-2 py-0.5 bg-black/30 rounded"
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-            >
-              {entry.text}
-            </motion.div>
-          ))}
-        </div>
-      </div>
-
-      {inspectCard && <CardInspectModal card={inspectCard} onClose={() => setInspectCard(null)} />}
-    </div>
-  );
+      {(error || menuError) && <div role="alert" className="rounded-xl border border-red-400/30 bg-red-400/10 p-3 text-red-300">{t(error || menuError)}</div>}
+    </div>{guide}
+  </PageShell>;
 }

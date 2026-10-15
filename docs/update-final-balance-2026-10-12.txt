@@ -1,0 +1,198 @@
+
+> nexus@0.0.0 simulate:balance
+> node --import ./tests/register-alias.js ./scripts/simulate-balance.js 100
+
+[
+  {
+    "matchup": "Nexus Vanguard vs Nexus Vanguard",
+    "games": 100,
+    "playerWins": 43,
+    "aiWins": 43,
+    "draws": 14,
+    "unfinished": 0,
+    "actions": 2993,
+    "rounds": 237,
+    "averageActions": 29.93,
+    "averageRounds": 2.37
+  },
+  {
+    "matchup": "Nexus Vanguard vs Rift Strategists",
+    "games": 100,
+    "playerWins": 38,
+    "aiWins": 55,
+    "draws": 7,
+    "unfinished": 0,
+    "actions": 3412,
+    "rounds": 238,
+    "averageActions": 34.12,
+    "averageRounds": 2.38
+  },
+  {
+    "matchup": "Nexus Vanguard vs Ember Alliance",
+    "games": 100,
+    "playerWins": 39,
+    "aiWins": 53,
+    "draws": 8,
+    "unfinished": 0,
+    "actions": 3094,
+    "rounds": 241,
+    "averageActions": 30.94,
+    "averageRounds": 2.41
+  },
+  {
+    "matchup": "Nexus Vanguard vs Storm Keepers",
+    "games": 100,
+    "playerWins": 27,
+    "aiWins": 61,
+    "draws": 12,
+    "unfinished": 0,
+    "actions": 3387,
+    "rounds": 245,
+    "averageActions": 33.87,
+    "averageRounds": 2.45
+  },
+  {
+    "matchup": "Rift Strategists vs Nexus Vanguard",
+    "games": 100,
+    "playerWins": 58,
+    "aiWins": 27,
+    "draws": 15,
+    "unfinished": 0,
+    "actions": 3465,
+    "rounds": 234,
+    "averageActions": 34.65,
+    "averageRounds": 2.34
+  },
+  {
+    "matchup": "Rift Strategists vs Rift Strategists",
+    "games": 100,
+    "playerWins": 47,
+    "aiWins": 47,
+    "draws": 6,
+    "unfinished": 0,
+    "actions": 3899,
+    "rounds": 249,
+    "averageActions": 38.99,
+    "averageRounds": 2.49
+  },
+  {
+    "matchup": "Rift Strategists vs Ember Alliance",
+    "games": 100,
+    "playerWins": 51,
+    "aiWins": 39,
+    "draws": 10,
+    "unfinished": 0,
+    "actions": 3513,
+    "rounds": 257,
+    "averageActions": 35.13,
+    "averageRounds": 2.57
+  },
+  {
+    "matchup": "Rift Strategists vs Storm Keepers",
+    "games": 100,
+    "playerWins": 66,
+    "aiWins": 31,
+    "draws": 3,
+    "unfinished": 0,
+    "actions": 3826,
+    "rounds": 265,
+    "averageActions": 38.26,
+    "averageRounds": 2.65
+  },
+  {
+    "matchup": "Ember Alliance vs Nexus Vanguard",
+    "games": 100,
+    "playerWins": 44,
+    "aiWins": 40,
+    "draws": 16,
+    "unfinished": 0,
+    "actions": 3076,
+    "rounds": 246,
+    "averageActions": 30.76,
+    "averageRounds": 2.46
+  },
+  {
+    "matchup": "Ember Alliance vs Rift Strategists",
+    "games": 100,
+    "playerWins": 52,
+    "aiWins": 37,
+    "draws": 11,
+    "unfinished": 0,
+    "actions": 3502,
+    "rounds": 250,
+    "averageActions": 35.02,
+    "averageRounds": 2.5
+  },
+  {
+    "matchup": "Ember Alliance vs Ember Alliance",
+    "games": 100,
+    "playerWins": 47,
+    "aiWins": 44,
+    "draws": 9,
+    "unfinished": 0,
+    "actions": 2983,
+    "rounds": 224,
+    "averageActions": 29.83,
+    "averageRounds": 2.24
+  },
+  {
+    "matchup": "Ember Alliance vs Storm Keepers",
+    "games": 100,
+    "playerWins": 36,
+    "aiWins": 56,
+    "draws": 8,
+    "unfinished": 0,
+    "actions": 3268,
+    "rounds": 228,
+    "averageActions": 32.68,
+    "averageRounds": 2.28
+  },
+  {
+    "matchup": "Storm Keepers vs Nexus Vanguard",
+    "games": 100,
+    "playerWins": 59,
+    "aiWins": 30,
+    "draws": 11,
+    "unfinished": 0,
+    "actions": 3336,
+    "rounds": 235,
+    "averageActions": 33.36,
+    "averageRounds": 2.35
+  },
+  {
+    "matchup": "Storm Keepers vs Rift Strategists",
+    "games": 100,
+    "playerWins": 44,
+    "aiWins": 55,
+    "draws": 1,
+    "unfinished": 0,
+    "actions": 3837,
+    "rounds": 260,
+    "averageActions": 38.37,
+    "averageRounds": 2.6
+  },
+  {
+    "matchup": "Storm Keepers vs Ember Alliance",
+    "games": 100,
+    "playerWins": 65,
+    "aiWins": 27,
+    "draws": 8,
+    "unfinished": 0,
+    "actions": 3318,
+    "rounds": 231,
+    "averageActions": 33.18,
+    "averageRounds": 2.31
+  },
+  {
+    "matchup": "Storm Keepers vs Storm Keepers",
+    "games": 100,
+    "playerWins": 45,
+    "aiWins": 46,
+    "draws": 9,
+    "unfinished": 0,
+    "actions": 3852,
+    "rounds": 259,
+    "averageActions": 38.52,
+    "averageRounds": 2.59
+  }
+]

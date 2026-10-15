@@ -1,21 +1,23 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { Swords, Layers, BookOpen, Trophy, ChevronRight, Zap, Shield, Star } from 'lucide-react';
+import { Swords, Layers, Trophy, ChevronRight, Zap, Shield, Star } from 'lucide-react';
 import NavBar from '@/components/game/NavBar';
 import ParticleField from '@/components/game/ParticleField';
 import GameCard from '@/components/game/GameCard';
 import GlassPanel from '@/components/game/GlassPanel';
 import CardInspectModal from '@/components/game/CardInspectModal';
-import { ALL_CARDS, RARITIES } from '@/lib/gameData';
+import { GAME_CARDS } from '@/game/content/cardRules';
+import { useLocale } from '@/i18n/LocaleProvider';
+import { useNexusSettings } from '@/components/game/SettingsProvider';
 
-const showcaseCards = ALL_CARDS.filter(c => ['legendary', 'mythic', 'epic'].includes(c.rarity)).slice(0, 5);
+const showcaseCards = GAME_CARDS.filter(c => ['legendary', 'mythic', 'epic'].includes(c.rarity)).slice(0, 5);
 
 const features = [
-  { icon: Swords, title: 'Strategic Battles', desc: 'Outthink opponents with deep tactical gameplay across dimensional battlefields.', color: 'cyan' },
-  { icon: Layers, title: 'Vast Collection', desc: 'Over 30 unique cards across 4 types and 5 rarities. Build your ultimate arsenal.', color: 'violet' },
-  { icon: Shield, title: 'Deck Mastery', desc: 'Craft powerful deck archetypes and dominate the metagame with precision.', color: 'gold' },
-  { icon: Trophy, title: 'Ranked Climb', desc: 'Ascend through competitive ranks from Bronze to Mythic and claim your throne.', color: 'magenta' },
+  { icon: Swords, title: 'Single-player Battles', desc: 'Play one card per turn. The higher total strength wins the round.', color: 'cyan' },
+  { icon: Layers, title: '{count} Gameplay Cards', desc: 'Browse characters, spells, abilities, and equipment with rules that work in battle.', color: 'violet' },
+  { icon: Shield, title: 'Build Your Deck', desc: 'Build 20-card decks with at least 12 units. Heroes are limited to one copy.', color: 'gold' },
+  { icon: Trophy, title: 'Local Progress', desc: 'Review your recent results and win rate from matches saved on this device.', color: 'magenta' },
 ];
 
 const colorClasses = {
@@ -26,15 +28,29 @@ const colorClasses = {
 };
 
 export default function Home() {
+  const { t } = useLocale();
+  const { settings } = useNexusSettings();
+  const prefersReducedMotion = useReducedMotion();
+  const animateShowcase = settings.cardAnimations && !settings.reducedMotion && !prefersReducedMotion;
   const [inspectCard, setInspectCard] = useState(null);
   const [activeShowcase, setActiveShowcase] = useState(0);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setActiveShowcase(prev => (prev + 1) % showcaseCards.length);
-    }, 3000);
-    return () => clearInterval(interval);
-  }, []);
+    if (!animateShowcase || inspectCard) return;
+    let interval;
+    function syncVisibility() {
+      clearInterval(interval);
+      if (!document.hidden) interval = setInterval(() => {
+        // Keep the card still while it is being read with a pointer or keyboard.
+        const showcase = document.querySelector('[data-home-showcase]');
+        if (showcase?.matches(':hover') || showcase?.contains(document.activeElement)) return;
+        setActiveShowcase(prev => (prev + 1) % showcaseCards.length);
+      }, 3000);
+    }
+    document.addEventListener('visibilitychange', syncVisibility);
+    syncVisibility();
+    return () => { clearInterval(interval); document.removeEventListener('visibilitychange', syncVisibility); };
+  }, [animateShowcase, inspectCard]);
 
   return (
     <div className="min-h-screen bg-background relative overflow-hidden">
@@ -59,35 +75,27 @@ export default function Home() {
               >
                 <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-nexus-cyan/10 border border-nexus-cyan/20 mb-6">
                   <Zap className="w-3 h-3 text-nexus-cyan" />
-                  <span className="text-xs font-body text-nexus-cyan">Season 4 is Live</span>
+                  <span className="text-xs font-body text-nexus-cyan">{t("LOCAL PLAYABLE PROTOTYPE")}</span>
                 </div>
 
                 <h1 className="text-4xl md:text-6xl lg:text-7xl font-display font-black tracking-tight">
-                  <span className="text-foreground">ENTER THE</span>
+                  <span className="text-foreground">{t("ENTER THE")}</span>
                   <br />
-                  <span className="bg-gradient-to-r from-nexus-cyan via-nexus-violet to-nexus-magenta bg-clip-text text-transparent">
-                    NEXUS
-                  </span>
+                  <span className="bg-gradient-to-r from-nexus-cyan via-nexus-violet to-nexus-magenta bg-clip-text text-transparent">{t("NEXUS ")}</span>
                 </h1>
 
-                <p className="text-base md:text-lg text-muted-foreground font-body mt-6 max-w-lg mx-auto lg:mx-0 leading-relaxed">
-                  A next-generation card game where dimensions collide. Collect powerful cards, build strategic decks, and battle across reality.
-                </p>
+                <p className="text-base md:text-lg text-muted-foreground font-body mt-6 max-w-lg mx-auto lg:mx-0 leading-relaxed">{t("A tactical card battler where dimensions collide. Shape a deck, read the battlefield, and challenge the Nexus AI. ")}</p>
 
                 <div className="flex flex-col sm:flex-row items-center gap-3 mt-8 justify-center lg:justify-start">
                   <Link
                     to="/match"
                     className="px-8 py-3.5 bg-gradient-to-r from-nexus-cyan to-nexus-violet rounded-xl font-display font-bold text-sm tracking-wider text-white hover:opacity-90 transition-opacity flex items-center gap-2"
                   >
-                    <Swords className="w-4 h-4" />
-                    PLAY NOW
-                  </Link>
+                    <Swords className="w-4 h-4" />{t("PLAY NOW ")}</Link>
                   <Link
                     to="/collection"
                     className="px-8 py-3.5 bg-white/[0.04] border border-white/10 rounded-xl font-body text-sm text-foreground hover:bg-white/[0.08] transition-colors"
-                  >
-                    View Collection
-                  </Link>
+                  >{t("View Collection ")}</Link>
                 </div>
               </motion.div>
             </div>
@@ -99,7 +107,7 @@ export default function Home() {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.3, duration: 0.6 }}
             >
-              <div className="relative w-72 h-80 md:w-80 md:h-96">
+              <div data-home-showcase className="relative w-72 h-80 md:w-80 md:h-96">
                 {showcaseCards.map((card, i) => {
                   const isActive = i === activeShowcase;
                   const offset = i - activeShowcase;
@@ -107,6 +115,7 @@ export default function Home() {
                     <motion.div
                       key={card.id}
                       className="absolute left-1/2 top-1/2"
+                      aria-hidden={Math.abs(offset) > 2 || undefined}
                       animate={{
                         x: `calc(-50% + ${offset * 20}px)`,
                         y: `calc(-50% + ${Math.abs(offset) * 8}px)`,
@@ -117,7 +126,7 @@ export default function Home() {
                       }}
                       transition={{ type: 'spring', stiffness: 200, damping: 20 }}
                     >
-                      <GameCard card={card} size="lg" onClick={setInspectCard} />
+                      <GameCard card={card} size="lg" disabled={Math.abs(offset) > 2} onClick={setInspectCard} />
                     </motion.div>
                   );
                 })}
@@ -144,10 +153,8 @@ export default function Home() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground">DIMENSIONAL WARFARE</h2>
-          <p className="text-muted-foreground font-body mt-3 max-w-md mx-auto">
-            Master every aspect of the Nexus to become a legendary duelist.
-          </p>
+          <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground">{t("THREE ROWS. TWO WINS.")}</h2>
+          <p className="text-muted-foreground font-body mt-3 max-w-md mx-auto">{t("Save cards across three rounds. Know when to pass. ")}</p>
         </motion.div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -166,8 +173,8 @@ export default function Home() {
                   <div className={`w-10 h-10 rounded-lg ${cc.bg} border ${cc.border} flex items-center justify-center mb-4`}>
                     <Icon className={`w-5 h-5 ${cc.text}`} />
                   </div>
-                  <h3 className="font-display font-bold text-foreground text-sm mb-2">{feat.title}</h3>
-                  <p className="text-xs text-muted-foreground font-body leading-relaxed">{feat.desc}</p>
+                  <h3 className="font-display font-bold text-foreground text-sm mb-2">{t(feat.title, { count: GAME_CARDS.length })}</h3>
+                  <p className="text-xs text-muted-foreground font-body leading-relaxed">{t(feat.desc)}</p>
                 </GlassPanel>
               </motion.div>
             );
@@ -183,12 +190,12 @@ export default function Home() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground">LEGENDARY ARSENAL</h2>
-          <p className="text-muted-foreground font-body mt-3">Discover cards that shape reality itself.</p>
+          <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground">{t("LEGENDARY ARSENAL")}</h2>
+          <p className="text-muted-foreground font-body mt-3">{t("Discover cards that shape reality itself.")}</p>
         </motion.div>
 
         <div className="flex flex-wrap justify-center gap-4">
-          {ALL_CARDS.filter(c => c.rarity !== 'common').slice(0, 8).map((card, i) => (
+          {GAME_CARDS.filter(c => c.rarity !== 'common').slice(0, 8).map((card, i) => (
             <motion.div
               key={card.id}
               initial={{ opacity: 0, y: 20 }}
@@ -205,8 +212,7 @@ export default function Home() {
           <Link
             to="/collection"
             className="inline-flex items-center gap-2 px-6 py-3 bg-white/[0.04] border border-white/10 rounded-xl font-body text-sm text-foreground hover:bg-white/[0.08] transition-colors"
-          >
-            View Full Collection <ChevronRight className="w-4 h-4" />
+          >{t("View Full Collection ")}<ChevronRight className="w-4 h-4" />
           </Link>
         </div>
       </section>
@@ -218,23 +224,17 @@ export default function Home() {
             <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-gradient-to-br from-nexus-cyan to-nexus-violet flex items-center justify-center">
               <Star className="w-7 h-7 text-white" />
             </div>
-            <h2 className="text-2xl md:text-3xl font-display font-bold text-foreground mt-4">READY TO BATTLE?</h2>
-            <p className="text-muted-foreground font-body mt-3 max-w-md mx-auto">
-              Build your deck, enter the arena, and prove your mastery across dimensions.
-            </p>
+            <h2 className="text-2xl md:text-3xl font-display font-bold text-foreground mt-4">{t("READY TO BATTLE?")}</h2>
+            <p className="text-muted-foreground font-body mt-3 max-w-md mx-auto">{t("Build your deck, enter the arena, and prove your mastery across dimensions. ")}</p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-8">
               <Link
                 to="/match"
                 className="px-8 py-3.5 bg-gradient-to-r from-nexus-violet to-nexus-magenta rounded-xl font-display font-bold text-sm tracking-wider text-white hover:opacity-90 transition-opacity"
-              >
-                START BATTLE
-              </Link>
+              >{t("START BATTLE ")}</Link>
               <Link
                 to="/decks"
                 className="px-8 py-3.5 bg-white/[0.04] border border-white/10 rounded-xl font-body text-sm text-foreground hover:bg-white/[0.08] transition-colors"
-              >
-                Build a Deck
-              </Link>
+              >{t("Build a Deck ")}</Link>
             </div>
           </GlassPanel>
         </div>
@@ -245,11 +245,11 @@ export default function Home() {
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <div className="w-6 h-6 rounded bg-gradient-to-br from-nexus-cyan to-nexus-violet flex items-center justify-center">
-              <span className="text-[10px] font-display font-bold text-white">N</span>
+              <span className="text-[10px] font-display font-bold text-white">{t("N")}</span>
             </div>
-            <span className="text-xs font-body text-muted-foreground">NEXUS Card Game</span>
+            <span className="text-xs font-body text-muted-foreground">{t("NEXUS Card Game")}</span>
           </div>
-          <p className="text-xs text-muted-foreground/50 font-body">A premium digital card game experience.</p>
+          <p className="text-xs text-muted-foreground/50 font-body">{t("A local round-based strategy card game.")}</p>
         </div>
       </footer>
 

@@ -1,155 +1,88 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import { Volume2, VolumeX, Music, Mic, Monitor, Palette, Bell, Shield, Info, Swords } from 'lucide-react';
+import { Bell, Info, Languages, Monitor, Palette, Volume2 } from 'lucide-react';
 import PageShell from '@/components/game/PageShell';
 import GlassPanel from '@/components/game/GlassPanel';
 import { Switch } from '@/components/ui/switch';
-import { Slider } from '@/components/ui/slider';
+import { useNexusSettings } from '@/components/game/SettingsProvider';
+import { useLocale } from '@/i18n/LocaleProvider';
 
 function SettingRow({ icon: Icon, label, description, children }) {
+  const { t } = useLocale();
   return (
     <div className="flex items-center justify-between gap-4 py-4 border-b border-white/[0.03] last:border-0">
       <div className="flex items-center gap-3 flex-1 min-w-0">
-        <div className="p-2 rounded-lg bg-white/[0.03] text-muted-foreground flex-shrink-0">
-          <Icon className="w-4 h-4" />
-        </div>
+        <div className="p-2 rounded-lg bg-white/[0.03] text-muted-foreground shrink-0"><Icon className="w-4 h-4" /></div>
         <div className="min-w-0">
-          <div className="text-sm font-body text-foreground">{label}</div>
-          {description && <div className="text-xs text-muted-foreground font-body mt-0.5">{description}</div>}
+          <div className="text-sm font-body text-foreground">{t(label)}</div>
+          {description && <div className="text-xs text-muted-foreground font-body mt-0.5">{t(description)}</div>}
         </div>
       </div>
-      <div className="flex-shrink-0">{children}</div>
+      <div className="shrink-0">{children}</div>
     </div>
   );
 }
 
+function UnavailableSetting({ icon: Icon, title, description }) {
+  const { t } = useLocale();
+  return (
+    <GlassPanel className="p-6">
+      <h3 className="text-sm font-display font-bold text-foreground mb-2 flex items-center gap-2"><Icon className="w-4 h-4 text-muted-foreground" />{t(title)}</h3>
+      <p className="text-xs text-muted-foreground font-body leading-relaxed">{t(description)}</p>
+    </GlassPanel>
+  );
+}
+
 export default function SettingsPage() {
-  const [masterVolume, setMasterVolume] = useState([70]);
-  const [musicVolume, setMusicVolume] = useState([50]);
-  const [sfxVolume, setSfxVolume] = useState([80]);
-  const [voiceVolume, setVoiceVolume] = useState([60]);
-  const [musicEnabled, setMusicEnabled] = useState(true);
-  const [sfxEnabled, setSfxEnabled] = useState(true);
-  const [voiceEnabled, setVoiceEnabled] = useState(true);
-  const [particleEffects, setParticleEffects] = useState(true);
-  const [glowEffects, setGlowEffects] = useState(true);
-  const [cardAnimations, setCardAnimations] = useState(true);
-  const [notifications, setNotifications] = useState(true);
-  const [matchNotifs, setMatchNotifs] = useState(true);
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const { t, locale, setLocale } = useLocale();
+  const { settings, updateSetting } = useNexusSettings();
 
   return (
-    <PageShell title="Settings" subtitle="Customize your Nexus experience">
+    <PageShell title="Settings" subtitle="Customize this local game experience">
       <div className="max-w-2xl mx-auto space-y-6">
-        {/* Audio */}
+        <GlassPanel className="p-6">
+          <SettingRow icon={Languages} label="Language" description="Choose the language used across the game.">
+          <select id="locale-select" aria-label={t("Language")} value={locale} onChange={event => setLocale(event.target.value)} className="w-full sm:w-56 rounded-lg border border-white/10 bg-background px-3 py-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nexus-cyan">
+            <option value="en">English</option>
+            <option value="tr">Türkçe</option>
+          </select>
+          </SettingRow>
+        </GlassPanel>
+
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
-          <GlassPanel className="p-6" glow glowColor="cyan">
-            <h3 className="text-sm font-display font-bold text-foreground mb-2 flex items-center gap-2">
-              <Volume2 className="w-4 h-4 text-nexus-cyan" />
-              Audio
-            </h3>
-            <div className="space-y-0">
-              <SettingRow icon={Volume2} label="Master Volume" description={`${masterVolume[0]}%`}>
-                <div className="w-32">
-                  <Slider value={masterVolume} onValueChange={setMasterVolume} max={100} step={1} />
-                </div>
-              </SettingRow>
-              <SettingRow icon={Music} label="Background Music" description={musicEnabled ? `${musicVolume[0]}%` : 'Disabled'}>
-                <div className="flex items-center gap-3">
-                  {musicEnabled && (
-                    <div className="w-20">
-                      <Slider value={musicVolume} onValueChange={setMusicVolume} max={100} step={1} />
-                    </div>
-                  )}
-                  <Switch checked={musicEnabled} onCheckedChange={setMusicEnabled} />
-                </div>
-              </SettingRow>
-              <SettingRow icon={Volume2} label="Sound Effects" description={sfxEnabled ? `${sfxVolume[0]}%` : 'Disabled'}>
-                <div className="flex items-center gap-3">
-                  {sfxEnabled && (
-                    <div className="w-20">
-                      <Slider value={sfxVolume} onValueChange={setSfxVolume} max={100} step={1} />
-                    </div>
-                  )}
-                  <Switch checked={sfxEnabled} onCheckedChange={setSfxEnabled} />
-                </div>
-              </SettingRow>
-              <SettingRow icon={Mic} label="Voice Lines" description={voiceEnabled ? `${voiceVolume[0]}%` : 'Disabled'}>
-                <div className="flex items-center gap-3">
-                  {voiceEnabled && (
-                    <div className="w-20">
-                      <Slider value={voiceVolume} onValueChange={setVoiceVolume} max={100} step={1} />
-                    </div>
-                  )}
-                  <Switch checked={voiceEnabled} onCheckedChange={setVoiceEnabled} />
-                </div>
-              </SettingRow>
-            </div>
-          </GlassPanel>
-        </motion.div>
-
-        {/* Visual */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
           <GlassPanel className="p-6" glow glowColor="violet">
-            <h3 className="text-sm font-display font-bold text-foreground mb-2 flex items-center gap-2">
-              <Palette className="w-4 h-4 text-nexus-violet" />
-              Visual Effects
-            </h3>
-            <div className="space-y-0">
-              <SettingRow icon={Monitor} label="Particle Effects" description="Floating particle animations in backgrounds">
-                <Switch checked={particleEffects} onCheckedChange={setParticleEffects} />
-              </SettingRow>
-              <SettingRow icon={Monitor} label="Glow Effects" description="Rarity-based glow and lighting effects">
-                <Switch checked={glowEffects} onCheckedChange={setGlowEffects} />
-              </SettingRow>
-              <SettingRow icon={Monitor} label="Card Animations" description="3D tilt, hover, and transition animations">
-                <Switch checked={cardAnimations} onCheckedChange={setCardAnimations} />
-              </SettingRow>
-              <SettingRow icon={Monitor} label="Reduced Motion" description="Minimize animations for accessibility">
-                <Switch checked={reducedMotion} onCheckedChange={setReducedMotion} />
-              </SettingRow>
-            </div>
+            <h3 className="text-sm font-display font-bold text-foreground mb-2 flex items-center gap-2"><Palette className="w-4 h-4 text-nexus-violet" />{t("Visual Effects")}</h3>
+            <SettingRow icon={Monitor} label="Particle Effects" description="Floating particle animations in backgrounds">
+              <Switch aria-label={t('Particle Effects')} checked={settings.particleEffects} onCheckedChange={value => updateSetting('particleEffects', value)} />
+            </SettingRow>
+            <SettingRow icon={Monitor} label="Glow Effects" description="Rarity-based card glow and lighting">
+              <Switch aria-label={t('Glow Effects')} checked={settings.glowEffects} onCheckedChange={value => updateSetting('glowEffects', value)} />
+            </SettingRow>
+            <SettingRow icon={Monitor} label="Card Animations" description="3D tilt, hover, and card movement">
+              <Switch aria-label={t('Card Animations')} checked={settings.cardAnimations} onCheckedChange={value => updateSetting('cardAnimations', value)} />
+            </SettingRow>
+            <SettingRow icon={Monitor} label="Reduced Motion" description="Reduce motion across animated pages">
+              <Switch aria-label={t('Reduced Motion')} checked={settings.reducedMotion} onCheckedChange={value => updateSetting('reducedMotion', value)} />
+            </SettingRow>
+            <p className="text-[10px] text-muted-foreground/70 font-body mt-3">{t("Visual preferences are saved in this browser.")}</p>
           </GlassPanel>
         </motion.div>
 
-        {/* Notifications */}
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
+          <UnavailableSetting icon={Volume2} title="Audio" description="The current prototype has no music, voice, or sound-effect playback. Audio controls will be added when the game has sound assets." />
+        </motion.div>
+
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
-          <GlassPanel className="p-6" glow glowColor="gold">
-            <h3 className="text-sm font-display font-bold text-foreground mb-2 flex items-center gap-2">
-              <Bell className="w-4 h-4 text-nexus-gold" />
-              Notifications
-            </h3>
-            <div className="space-y-0">
-              <SettingRow icon={Bell} label="Push Notifications" description="Receive game updates and alerts">
-                <Switch checked={notifications} onCheckedChange={setNotifications} />
-              </SettingRow>
-              <SettingRow icon={Swords} label="Match Alerts" description="Notifications for match invites and results">
-                <Switch checked={matchNotifs} onCheckedChange={setMatchNotifs} />
-              </SettingRow>
-            </div>
-          </GlassPanel>
+          <UnavailableSetting icon={Bell} title="Notifications" description="Push notifications and match invites require an online service, which is not connected in this local prototype." />
         </motion.div>
 
-        {/* Game Info */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
           <GlassPanel className="p-6">
-            <h3 className="text-sm font-display font-bold text-foreground mb-2 flex items-center gap-2">
-              <Info className="w-4 h-4 text-muted-foreground" />
-              About
-            </h3>
+            <h3 className="text-sm font-display font-bold text-foreground mb-3 flex items-center gap-2"><Info className="w-4 h-4 text-muted-foreground" />{t("About")}</h3>
             <div className="space-y-2 text-xs text-muted-foreground font-body">
-              <div className="flex justify-between">
-                <span>Version</span>
-                <span className="text-foreground font-display">1.0.0</span>
-              </div>
-              <div className="flex justify-between">
-                <span>Season</span>
-                <span className="text-nexus-cyan font-display">Season 4</span>
-              </div>
-              <div className="flex justify-between">
-                <span>Engine</span>
-                <span className="text-foreground font-display">Nexus Core v2</span>
-              </div>
+              <div className="flex justify-between"><span>{t("Project stage")}</span><span className="text-foreground font-display">{t("Playable prototype")}</span></div>
+              <div className="flex justify-between"><span>{t("Match mode")}</span><span className="text-nexus-cyan font-display">{t("Local vs AI")}</span></div>
+              <div className="flex justify-between"><span>{t("Engine")}</span><span className="text-foreground font-display">{t("Nexus Game Engine")}</span></div>
             </div>
           </GlassPanel>
         </motion.div>

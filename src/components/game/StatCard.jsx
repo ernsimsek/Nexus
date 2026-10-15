@@ -1,8 +1,10 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import GlassPanel from './GlassPanel';
+import { useLocale } from '@/i18n/LocaleProvider';
 
-export default function StatCard({ icon: Icon, label, value, subtext, color = 'cyan', delay = 0 }) {
+export default function StatCard({ icon: Icon, label, value, subtext = null, color = 'cyan', delay = 0 }) {
+  const { t } = useLocale();
   const colorMap = {
     cyan: 'text-nexus-cyan',
     violet: 'text-nexus-violet',
@@ -25,9 +27,9 @@ export default function StatCard({ icon: Icon, label, value, subtext, color = 'c
             </div>
           )}
           <div className="flex-1 min-w-0">
-            <div className="text-xs text-muted-foreground font-body">{label}</div>
+            <div className="text-xs text-muted-foreground font-body">{t(label)}</div>
             <div className={`text-xl font-display font-bold ${colorMap[color]} mt-0.5`}>{value}</div>
-            {subtext && <div className="text-xs text-muted-foreground/60 font-body mt-0.5">{subtext}</div>}
+            {subtext && <div className="text-xs text-muted-foreground/60 font-body mt-0.5">{t(subtext)}</div>}
           </div>
         </div>
       </GlassPanel>

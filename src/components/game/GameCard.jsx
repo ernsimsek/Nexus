@@ -1,6 +1,9 @@
 import React, { useState, useRef } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useMotionValue, useReducedMotion } from 'framer-motion';
 import { RARITIES, CARD_TYPES } from '@/lib/gameData';
+import { ROW_LABELS } from '@/game/content/roundCards';
+import { useNexusSettings } from '@/components/game/SettingsProvider';
+import { useLocale } from '@/i18n/LocaleProvider';
 
 const rarityGradients = {
   common: 'from-slate-500/20 to-slate-600/10',
@@ -33,10 +36,16 @@ const typeIcons = {
   equipment: '🛡️',
 };
 
-export default function GameCard({ card, size = 'md', onClick, draggable = false, flipped = false, interactive = true }) {
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+export default function GameCard({ card, size = 'md', onClick = null, selected = false, flipped = false, interactive = true, disabled = false }) {
+  const { t } = useLocale();
+  const { settings } = useNexusSettings();
+  const prefersReducedMotion = useReducedMotion();
+  const rotateX = useMotionValue(0);
+  const rotateY = useMotionValue(0);
   const [isHovering, setIsHovering] = useState(false);
+  const [failedArt, setFailedArt] = useState(null);
   const cardRef = useRef(null);
+  const canAnimateCard = interactive && settings.cardAnimations && !settings.reducedMotion && !prefersReducedMotion;
 
   const sizeClasses = {
     sm: 'w-28 h-40',
@@ -53,17 +62,19 @@ export default function GameCard({ card, size = 'md', onClick, draggable = false
   };
 
   function handleMouseMove(e) {
-    if (!interactive || !cardRef.current) return;
+    if (!canAnimateCard || !cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
     const x = ((e.clientY - centerY) / (rect.height / 2)) * -8;
     const y = ((e.clientX - centerX) / (rect.width / 2)) * 8;
-    setTilt({ x, y });
+    rotateX.set(x);
+    rotateY.set(y);
   }
 
   function handleMouseLeave() {
-    setTilt({ x: 0, y: 0 });
+    rotateX.set(0);
+    rotateY.set(0);
     setIsHovering(false);
   }
 
@@ -71,48 +82,56 @@ export default function GameCard({ card, size = 'md', onClick, draggable = false
     return (
       <motion.div
         className={`${sizeClasses[size]} rounded-xl bg-gradient-to-br from-nexus-surface to-black border border-white/10 flex items-center justify-center`}
-        whileHover={{ scale: 1.03 }}
+        whileHover={canAnimateCard ? { scale: 1.03 } : {}}
       >
-        <div className="text-2xl font-display text-nexus-cyan/30 tracking-widest rotate-45">N</div>
+        <div className="text-2xl font-display text-nexus-cyan/30 tracking-widest rotate-45">{t("N")}</div>
       </motion.div>
     );
   }
 
   const rarity = RARITIES[card.rarity];
   const ts = textSizes[size];
+  const CardSurface = onClick ? motion.button : motion.div;
+  const cardDescription = t(card.text || card.ability || '');
+  const cardTypeName = CARD_TYPES[card.type]?.name || card.type;
 
   return (
-    <motion.div
+    <CardSurface
       ref={cardRef}
-      className={`${sizeClasses[size]} relative group select-none flex-shrink-0`}
+      type={onClick ? 'button' : undefined}
+      disabled={onClick ? disabled : undefined}
+      className={`${sizeClasses[size]} relative group select-none shrink-0 text-left ${onClick ? 'appearance-none border-0 bg-transparent p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nexus-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-background' : ''}`}
       style={{
         perspective: '800px',
         transformStyle: 'preserve-3d',
       }}
+      aria-label={onClick ? t('{name}, strength {cost}{description}', { name: card.name, cost: (card.power ?? '✦'), description: cardDescription ? `. ${cardDescription}` : '' }) : undefined}
+      aria-pressed={onClick ? selected : undefined}
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovering(true)}
       onMouseLeave={handleMouseLeave}
-      onClick={() => onClick?.(card)}
-      whileHover={interactive ? { scale: 1.05, y: -4 } : {}}
-      whileTap={interactive ? { scale: 0.97 } : {}}
+      onClick={onClick ? () => onClick(card) : undefined}
+      whileHover={canAnimateCard ? { scale: 1.05, y: -4 } : {}}
+      whileTap={canAnimateCard && onClick ? { scale: 0.97 } : undefined}
       transition={{ type: 'spring', stiffness: 300, damping: 20 }}
     >
       <motion.div
         className={`
           w-full h-full rounded-xl overflow-hidden border
           ${rarityBorders[card.rarity]}
-          ${rarityGlows[card.rarity]}
+          ${settings.glowEffects ? rarityGlows[card.rarity] : ''}
           bg-gradient-to-b ${rarityGradients[card.rarity]}
           backdrop-blur-sm cursor-pointer
           transition-shadow duration-300
         `}
         style={{
-          transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
+          rotateX: canAnimateCard ? rotateX : 0,
+          rotateY: canAnimateCard ? rotateY : 0,
           transformStyle: 'preserve-3d',
         }}
       >
         {/* Hover glow overlay */}
-        {isHovering && interactive && (
+        {isHovering && interactive && settings.glowEffects && (
           <div
             className="absolute inset-0 rounded-xl pointer-events-none z-10 transition-opacity duration-300"
             style={{
@@ -125,59 +144,57 @@ export default function GameCard({ card, size = 'md', onClick, draggable = false
         <div className="relative z-20 h-full flex flex-col p-2">
           {/* Top: Cost + Name */}
           <div className="flex items-center gap-1.5 mb-1">
-            <div className="w-6 h-6 rounded-full bg-nexus-cyan/20 border border-nexus-cyan/30 flex items-center justify-center flex-shrink-0">
-              <span className={`${ts.cost} font-display font-bold text-nexus-cyan`}>{card.cost}</span>
+            <div className="w-6 h-6 rounded-full bg-nexus-cyan/20 border border-nexus-cyan/30 flex items-center justify-center shrink-0">
+              <span className={`${ts.cost} font-display font-bold text-nexus-cyan`}>{(card.power ?? '✦')}</span>
             </div>
             <span className={`${ts.name} font-heading font-semibold text-foreground truncate`}>{card.name}</span>
           </div>
 
           {/* Art area */}
           <div className={`relative flex-1 rounded-lg overflow-hidden mb-1.5 bg-gradient-to-br ${rarityGradients[card.rarity]} border border-white/5`}>
-            <div className="absolute inset-0 flex items-center justify-center">
+            {card.art && failedArt !== card.art ? (
+              <img
+                src={card.art}
+                alt={card.name}
+                loading={size === 'xl' ? 'eager' : 'lazy'}
+                decoding="async"
+                width={512}
+                height={512}
+                draggable={false}
+                onError={() => setFailedArt(card.art)}
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            ) : <div className="absolute inset-0 flex items-center justify-center">
               <span className={size === 'sm' ? 'text-2xl' : size === 'md' ? 'text-3xl' : 'text-5xl'}>
                 {typeIcons[card.type]}
               </span>
-            </div>
+            </div>}
             {/* Rarity badge */}
             <div className="absolute top-1 right-1">
               <span
-                className={`${ts.stats} font-display font-bold px-1.5 py-0.5 rounded-full`}
-                style={{ color: rarity.color, backgroundColor: `${rarity.color}15` }}
+                className={`${ts.stats} font-display font-bold px-1.5 py-0.5 rounded-full bg-black/80 backdrop-blur-sm`}
+                style={{ color: rarity.color }}
               >
-                {rarity.name}
+                {t(rarity.name)}
               </span>
             </div>
           </div>
 
           {/* Type */}
           <div className={`${ts.stats} text-muted-foreground mb-0.5 font-body`}>
-            {CARD_TYPES[card.type]?.name || card.type}
+            {card.row ? t(ROW_LABELS[card.row]) : t(cardTypeName)}
           </div>
 
           {/* Ability text */}
-          {size !== 'sm' && card.ability && (
+          {size !== 'sm' && (card.text || card.ability) && (
             <div className={`${ts.stats} text-foreground/70 leading-tight mb-1 line-clamp-2 font-body`}>
-              {card.ability}
+              {cardDescription}
             </div>
           )}
 
-          {/* Bottom stats */}
-          {(card.attack !== null || card.health !== null) && (
-            <div className="flex items-center justify-between mt-auto">
-              {card.attack !== null && (
-                <div className="flex items-center gap-0.5">
-                  <span className={`${ts.stats} text-red-400 font-display font-bold`}>⚔ {card.attack}</span>
-                </div>
-              )}
-              {card.health !== null && (
-                <div className="flex items-center gap-0.5">
-                  <span className={`${ts.stats} text-green-400 font-display font-bold`}>♥ {card.health}</span>
-                </div>
-              )}
-            </div>
-          )}
+          <div className={`${ts.stats} mt-auto font-bold text-amber-200`}>{card.hero ? t('Hero') : card.effect ? t(card.effect) : t('Strength') + ' ' + card.power}</div>
         </div>
       </motion.div>
-    </motion.div>
+    </CardSurface>
   );
 }

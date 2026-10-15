@@ -1,0 +1,5 @@
+{
+  "fixture": "30 board units, bond/morale/hero/weather/horn; same seed and AI hand",
+  "scorePairMedianMs": 0.006301,
+  "aiDecisionMedianMs": 0.56395
+}

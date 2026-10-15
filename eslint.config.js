@@ -9,9 +9,15 @@ export default [
     files: [
       "src/components/**/*.{js,mjs,cjs,jsx}",
       "src/pages/**/*.{js,mjs,cjs,jsx}",
+      "src/game/**/*.{js,jsx}",
+      "src/hooks/**/*.{js,jsx}",
+      "src/i18n/**/*.{js,jsx}",
+      "src/lib/**/*.{js,jsx}",
+      "src/App.jsx",
+      "src/main.jsx",
       "src/Layout.jsx",
     ],
-    ignores: ["src/lib/**/*", "src/components/ui/**/*"],
+    ignores: ["src/components/ui/**/*"],
     ...pluginJs.configs.recommended,
     ...pluginReact.configs.flat.recommended,
     languageOptions: {

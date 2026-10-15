@@ -1,0 +1,398 @@
+{
+  "development": [
+    {
+      "viewport": 320,
+      "route": "/",
+      "broken": 0,
+      "heading": "GİRİŞ YAPNEXUS ",
+      "scrollWidth": 314,
+      "width": 314
+    },
+    {
+      "viewport": 320,
+      "route": "/collection",
+      "broken": 0,
+      "heading": "Kart koleksiyonu",
+      "scrollWidth": 314,
+      "width": 314
+    },
+    {
+      "viewport": 320,
+      "route": "/decks",
+      "broken": 0,
+      "heading": "Deste kurucu",
+      "scrollWidth": 314,
+      "width": 314
+    },
+    {
+      "viewport": 320,
+      "route": "/match",
+      "broken": 0,
+      "heading": "NEXUS · Raund stratejisi",
+      "scrollWidth": 314,
+      "width": 314
+    },
+    {
+      "viewport": 320,
+      "route": "/profile",
+      "broken": 0,
+      "heading": "Oyuncu profili",
+      "scrollWidth": 314,
+      "width": 314
+    },
+    {
+      "viewport": 320,
+      "route": "/leaderboard",
+      "broken": 0,
+      "heading": "Sıralama",
+      "scrollWidth": 314,
+      "width": 314
+    },
+    {
+      "viewport": 320,
+      "route": "/settings",
+      "broken": 0,
+      "heading": "Ayarlar",
+      "scrollWidth": 314,
+      "width": 314
+    },
+    {
+      "viewport": 390,
+      "route": "/",
+      "broken": 0,
+      "heading": "GİRİŞ YAPNEXUS ",
+      "scrollWidth": 385,
+      "width": 385
+    },
+    {
+      "viewport": 390,
+      "route": "/collection",
+      "broken": 0,
+      "heading": "Kart koleksiyonu",
+      "scrollWidth": 385,
+      "width": 385
+    },
+    {
+      "viewport": 390,
+      "route": "/decks",
+      "broken": 0,
+      "heading": "Deste kurucu",
+      "scrollWidth": 385,
+      "width": 385
+    },
+    {
+      "viewport": 390,
+      "route": "/match",
+      "broken": 0,
+      "heading": "NEXUS · Raund stratejisi",
+      "scrollWidth": 385,
+      "width": 385
+    },
+    {
+      "viewport": 390,
+      "route": "/profile",
+      "broken": 0,
+      "heading": "Oyuncu profili",
+      "scrollWidth": 385,
+      "width": 385
+    },
+    {
+      "viewport": 390,
+      "route": "/leaderboard",
+      "broken": 0,
+      "heading": "Sıralama",
+      "scrollWidth": 385,
+      "width": 385
+    },
+    {
+      "viewport": 390,
+      "route": "/settings",
+      "broken": 0,
+      "heading": "Ayarlar",
+      "scrollWidth": 385,
+      "width": 385
+    },
+    {
+      "viewport": 768,
+      "route": "/",
+      "broken": 0,
+      "heading": "GİRİŞ YAPNEXUS ",
+      "scrollWidth": 762,
+      "width": 762
+    },
+    {
+      "viewport": 768,
+      "route": "/collection",
+      "broken": 0,
+      "heading": "Kart koleksiyonu",
+      "scrollWidth": 762,
+      "width": 762
+    },
+    {
+      "viewport": 768,
+      "route": "/decks",
+      "broken": 0,
+      "heading": "Deste kurucu",
+      "scrollWidth": 762,
+      "width": 762
+    },
+    {
+      "viewport": 768,
+      "route": "/match",
+      "broken": 0,
+      "heading": "NEXUS · Raund stratejisi",
+      "scrollWidth": 768,
+      "width": 768
+    },
+    {
+      "viewport": 768,
+      "route": "/profile",
+      "broken": 0,
+      "heading": "Oyuncu profili",
+      "scrollWidth": 762,
+      "width": 762
+    },
+    {
+      "viewport": 768,
+      "route": "/leaderboard",
+      "broken": 0,
+      "heading": "Sıralama",
+      "scrollWidth": 768,
+      "width": 768
+    },
+    {
+      "viewport": 768,
+      "route": "/settings",
+      "broken": 0,
+      "heading": "Ayarlar",
+      "scrollWidth": 762,
+      "width": 762
+    },
+    {
+      "viewport": 1024,
+      "route": "/",
+      "broken": 0,
+      "heading": "GİRİŞ YAPNEXUS ",
+      "scrollWidth": 1018,
+      "width": 1018
+    },
+    {
+      "viewport": 1024,
+      "route": "/collection",
+      "broken": 0,
+      "heading": "Kart koleksiyonu",
+      "scrollWidth": 1018,
+      "width": 1018
+    },
+    {
+      "viewport": 1024,
+      "route": "/decks",
+      "broken": 0,
+      "heading": "Deste kurucu",
+      "scrollWidth": 1018,
+      "width": 1018
+    },
+    {
+      "viewport": 1024,
+      "route": "/match",
+      "broken": 0,
+      "heading": "NEXUS · Raund stratejisi",
+      "scrollWidth": 1024,
+      "width": 1024
+    },
+    {
+      "viewport": 1024,
+      "route": "/profile",
+      "broken": 0,
+      "heading": "Oyuncu profili",
+      "scrollWidth": 1018,
+      "width": 1018
+    },
+    {
+      "viewport": 1024,
+      "route": "/leaderboard",
+      "broken": 0,
+      "heading": "Sıralama",
+      "scrollWidth": 1024,
+      "width": 1024
+    },
+    {
+      "viewport": 1024,
+      "route": "/settings",
+      "broken": 0,
+      "heading": "Ayarlar",
+      "scrollWidth": 1018,
+      "width": 1018
+    },
+    {
+      "viewport": 1440,
+      "route": "/",
+      "broken": 0,
+      "heading": "GİRİŞ YAPNEXUS ",
+      "scrollWidth": 1434,
+      "width": 1434
+    },
+    {
+      "viewport": 1440,
+      "route": "/collection",
+      "broken": 0,
+      "heading": "Kart koleksiyonu",
+      "scrollWidth": 1434,
+      "width": 1434
+    },
+    {
+      "viewport": 1440,
+      "route": "/decks",
+      "broken": 0,
+      "heading": "Deste kurucu",
+      "scrollWidth": 1434,
+      "width": 1434
+    },
+    {
+      "viewport": 1440,
+      "route": "/match",
+      "broken": 0,
+      "heading": "NEXUS · Raund stratejisi",
+      "scrollWidth": 1440,
+      "width": 1440
+    },
+    {
+      "viewport": 1440,
+      "route": "/profile",
+      "broken": 0,
+      "heading": "Oyuncu profili",
+      "scrollWidth": 1434,
+      "width": 1434
+    },
+    {
+      "viewport": 1440,
+      "route": "/leaderboard",
+      "broken": 0,
+      "heading": "Sıralama",
+      "scrollWidth": 1440,
+      "width": 1440
+    },
+    {
+      "viewport": 1440,
+      "route": "/settings",
+      "broken": 0,
+      "heading": "Ayarlar",
+      "scrollWidth": 1434,
+      "width": 1434
+    }
+  ],
+  "production": [
+    {
+      "viewport": 390,
+      "route": "/",
+      "broken": 0,
+      "hasCsp": true,
+      "scrollWidth": 385,
+      "width": 385
+    },
+    {
+      "viewport": 390,
+      "route": "/collection",
+      "broken": 0,
+      "hasCsp": true,
+      "scrollWidth": 385,
+      "width": 385
+    },
+    {
+      "viewport": 390,
+      "route": "/decks",
+      "broken": 0,
+      "hasCsp": true,
+      "scrollWidth": 385,
+      "width": 385
+    },
+    {
+      "viewport": 390,
+      "route": "/match",
+      "broken": 0,
+      "hasCsp": true,
+      "scrollWidth": 385,
+      "width": 385
+    },
+    {
+      "viewport": 390,
+      "route": "/profile",
+      "broken": 0,
+      "hasCsp": true,
+      "scrollWidth": 385,
+      "width": 385
+    },
+    {
+      "viewport": 390,
+      "route": "/leaderboard",
+      "broken": 0,
+      "hasCsp": true,
+      "scrollWidth": 385,
+      "width": 385
+    },
+    {
+      "viewport": 390,
+      "route": "/settings",
+      "broken": 0,
+      "hasCsp": true,
+      "scrollWidth": 385,
+      "width": 385
+    },
+    {
+      "viewport": 1440,
+      "route": "/",
+      "broken": 0,
+      "hasCsp": true,
+      "scrollWidth": 1434,
+      "width": 1434
+    },
+    {
+      "viewport": 1440,
+      "route": "/collection",
+      "broken": 0,
+      "hasCsp": true,
+      "scrollWidth": 1434,
+      "width": 1434
+    },
+    {
+      "viewport": 1440,
+      "route": "/decks",
+      "broken": 0,
+      "hasCsp": true,
+      "scrollWidth": 1434,
+      "width": 1434
+    },
+    {
+      "viewport": 1440,
+      "route": "/match",
+      "broken": 0,
+      "hasCsp": true,
+      "scrollWidth": 1440,
+      "width": 1440
+    },
+    {
+      "viewport": 1440,
+      "route": "/profile",
+      "broken": 0,
+      "hasCsp": true,
+      "scrollWidth": 1434,
+      "width": 1434
+    },
+    {
+      "viewport": 1440,
+      "route": "/leaderboard",
+      "broken": 0,
+      "hasCsp": true,
+      "scrollWidth": 1440,
+      "width": 1440
+    },
+    {
+      "viewport": 1440,
+      "route": "/settings",
+      "broken": 0,
+      "hasCsp": true,
+      "scrollWidth": 1434,
+      "width": 1434
+    }
+  ]
+}

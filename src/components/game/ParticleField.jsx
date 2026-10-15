@@ -1,27 +1,38 @@
 import React, { useEffect, useRef } from 'react';
+import { useReducedMotion } from 'framer-motion';
+import { useNexusSettings } from '@/components/game/SettingsProvider';
 
 export default function ParticleField({ count = 40, color = '#22d3ee', className = '' }) {
+  const { settings } = useNexusSettings();
+  const prefersReducedMotion = useReducedMotion();
+  const enabled = settings.particleEffects && !settings.reducedMotion && !prefersReducedMotion;
   const canvasRef = useRef(null);
   const animRef = useRef(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas || !enabled) return;
     const ctx = canvas.getContext('2d');
-    let particles = [];
+    if (!ctx) return;
+    const particles = [];
+    let width = 0;
+    let height = 0;
 
     function resize() {
-      canvas.width = canvas.offsetWidth * window.devicePixelRatio;
-      canvas.height = canvas.offsetHeight * window.devicePixelRatio;
-      ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+      width = canvas.offsetWidth;
+      height = canvas.offsetHeight;
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = width * ratio;
+      canvas.height = height * ratio;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     }
     resize();
     window.addEventListener('resize', resize);
 
     for (let i = 0; i < count; i++) {
       particles.push({
-        x: Math.random() * canvas.offsetWidth,
-        y: Math.random() * canvas.offsetHeight,
+        x: Math.random() * width,
+        y: Math.random() * height,
         vx: (Math.random() - 0.5) * 0.3,
         vy: (Math.random() - 0.5) * 0.3,
         r: Math.random() * 2 + 0.5,
@@ -30,14 +41,14 @@ export default function ParticleField({ count = 40, color = '#22d3ee', className
     }
 
     function draw() {
-      ctx.clearRect(0, 0, canvas.offsetWidth, canvas.offsetHeight);
+      ctx.clearRect(0, 0, width, height);
       particles.forEach(p => {
         p.x += p.vx;
         p.y += p.vy;
-        if (p.x < 0) p.x = canvas.offsetWidth;
-        if (p.x > canvas.offsetWidth) p.x = 0;
-        if (p.y < 0) p.y = canvas.offsetHeight;
-        if (p.y > canvas.offsetHeight) p.y = 0;
+        if (p.x < 0) p.x = width;
+        if (p.x > width) p.x = 0;
+        if (p.y < 0) p.y = height;
+        if (p.y > height) p.y = 0;
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
@@ -52,8 +63,9 @@ export default function ParticleField({ count = 40, color = '#22d3ee', className
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x;
           const dy = particles[i].y - particles[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 120) {
+          const distanceSquared = dx * dx + dy * dy;
+          if (distanceSquared < 14400) {
+            const dist = Math.sqrt(distanceSquared);
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
@@ -67,14 +79,22 @@ export default function ParticleField({ count = 40, color = '#22d3ee', className
       ctx.globalAlpha = 1;
       animRef.current = requestAnimationFrame(draw);
     }
-    draw();
+    function handleVisibility() {
+      if (animRef.current) cancelAnimationFrame(animRef.current);
+      animRef.current = null;
+      if (!document.hidden) draw();
+    }
+    document.addEventListener('visibilitychange', handleVisibility);
+    handleVisibility();
 
     return () => {
       window.removeEventListener('resize', resize);
+      document.removeEventListener('visibilitychange', handleVisibility);
       if (animRef.current) cancelAnimationFrame(animRef.current);
     };
-  }, [count, color]);
+  }, [count, color, enabled]);
 
+  if (!enabled) return null;
   return (
     <canvas
       ref={canvasRef}

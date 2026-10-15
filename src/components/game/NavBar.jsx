@@ -1,7 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Home, Layers, BookOpen, Swords, User, Trophy, Settings, Menu, X } from 'lucide-react';
+import { useLocale } from '@/i18n/LocaleProvider';
+import { useDialogAccessibility } from '@/hooks/useDialogAccessibility';
 
 const navItems = [
   { path: '/', label: 'Home', icon: Home },
@@ -14,8 +16,11 @@ const navItems = [
 ];
 
 export default function NavBar() {
+  const { t } = useLocale();
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const menuRef = useRef(null);
+  useDialogAccessibility(menuRef, () => setMobileOpen(false), mobileOpen);
 
   return (
     <>
@@ -23,9 +28,9 @@ export default function NavBar() {
       <nav className="hidden md:flex fixed top-0 left-0 right-0 z-40 h-16 items-center px-6 bg-black/40 backdrop-blur-xl border-b border-white/[0.04]">
         <Link to="/" className="flex items-center gap-2 mr-8">
           <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-nexus-cyan to-nexus-violet flex items-center justify-center">
-            <span className="text-sm font-display font-bold text-white">N</span>
+            <span className="text-sm font-display font-bold text-white">{t("N")}</span>
           </div>
-          <span className="font-display font-bold text-lg tracking-wider text-foreground">NEXUS</span>
+          <span className="font-display font-bold text-lg tracking-wider text-foreground">{t("NEXUS")}</span>
         </Link>
 
         <div className="flex items-center gap-1">
@@ -49,7 +54,7 @@ export default function NavBar() {
                   />
                 )}
                 <Icon className="w-4 h-4 relative z-10" />
-                <span className="relative z-10">{item.label}</span>
+                <span className="relative z-10">{t(item.label)}</span>
               </Link>
             );
           })}
@@ -72,7 +77,7 @@ export default function NavBar() {
                 `}
               >
                 <Icon className="w-5 h-5" />
-                <span>{item.label}</span>
+                <span>{t(item.label)}</span>
               </Link>
             );
           })}
@@ -81,7 +86,7 @@ export default function NavBar() {
             className="flex flex-col items-center gap-0.5 px-3 py-1.5 text-[10px] font-body text-muted-foreground"
           >
             <Menu className="w-5 h-5" />
-            <span>More</span>
+            <span>{t("More")}</span>
           </button>
         </div>
       </nav>
@@ -91,6 +96,11 @@ export default function NavBar() {
         {mobileOpen && (
           <motion.div
             className="fixed inset-0 z-50 md:hidden"
+            ref={menuRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label={t('Menu')}
+            tabIndex={-1}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -104,8 +114,8 @@ export default function NavBar() {
               transition={{ type: 'spring', stiffness: 300, damping: 30 }}
             >
               <div className="flex justify-between items-center mb-4">
-                <span className="font-display text-sm text-foreground">Menu</span>
-                <button onClick={() => setMobileOpen(false)}>
+                <span className="font-display text-sm text-foreground">{t("Menu")}</span>
+                <button type="button" data-dialog-initial-focus aria-label={t('Close menu')} onClick={() => setMobileOpen(false)}>
                   <X className="w-5 h-5 text-muted-foreground" />
                 </button>
               </div>
@@ -120,7 +130,7 @@ export default function NavBar() {
                       className="flex items-center gap-3 px-4 py-3 rounded-lg text-foreground hover:bg-white/5 transition-colors font-body"
                     >
                       <Icon className="w-5 h-5 text-muted-foreground" />
-                      <span>{item.label}</span>
+                      <span>{t(item.label)}</span>
                     </Link>
                   );
                 })}

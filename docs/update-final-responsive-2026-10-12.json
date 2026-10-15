@@ -1,0 +1,226 @@
+[
+  {
+    "brokenLoadedImages": [],
+    "csp": true,
+    "height": 568,
+    "overflow": false,
+    "path": "/",
+    "width": 320
+  },
+  {
+    "brokenLoadedImages": [],
+    "csp": true,
+    "height": 568,
+    "overflow": false,
+    "path": "/collection",
+    "width": 320
+  },
+  {
+    "brokenLoadedImages": [],
+    "csp": true,
+    "height": 568,
+    "overflow": false,
+    "path": "/decks",
+    "width": 320
+  },
+  {
+    "brokenLoadedImages": [],
+    "csp": true,
+    "height": 568,
+    "overflow": false,
+    "path": "/match",
+    "width": 320
+  },
+  {
+    "brokenLoadedImages": [],
+    "csp": true,
+    "height": 568,
+    "overflow": false,
+    "path": "/profile",
+    "width": 320
+  },
+  {
+    "brokenLoadedImages": [],
+    "csp": true,
+    "height": 568,
+    "overflow": false,
+    "path": "/leaderboard",
+    "width": 320
+  },
+  {
+    "brokenLoadedImages": [],
+    "csp": true,
+    "height": 568,
+    "overflow": false,
+    "path": "/settings",
+    "width": 320
+  },
+  {
+    "brokenLoadedImages": [],
+    "csp": true,
+    "height": 1024,
+    "overflow": false,
+    "path": "/",
+    "width": 768
+  },
+  {
+    "brokenLoadedImages": [],
+    "csp": true,
+    "height": 1024,
+    "overflow": false,
+    "path": "/collection",
+    "width": 768
+  },
+  {
+    "brokenLoadedImages": [],
+    "csp": true,
+    "height": 1024,
+    "overflow": false,
+    "path": "/decks",
+    "width": 768
+  },
+  {
+    "brokenLoadedImages": [],
+    "csp": true,
+    "height": 1024,
+    "overflow": false,
+    "path": "/match",
+    "width": 768
+  },
+  {
+    "brokenLoadedImages": [],
+    "csp": true,
+    "height": 1024,
+    "overflow": false,
+    "path": "/profile",
+    "width": 768
+  },
+  {
+    "brokenLoadedImages": [],
+    "csp": true,
+    "height": 1024,
+    "overflow": false,
+    "path": "/leaderboard",
+    "width": 768
+  },
+  {
+    "brokenLoadedImages": [],
+    "csp": true,
+    "height": 1024,
+    "overflow": false,
+    "path": "/settings",
+    "width": 768
+  },
+  {
+    "brokenLoadedImages": [],
+    "csp": true,
+    "height": 720,
+    "overflow": false,
+    "path": "/",
+    "width": 1280
+  },
+  {
+    "brokenLoadedImages": [],
+    "csp": true,
+    "height": 720,
+    "overflow": false,
+    "path": "/collection",
+    "width": 1280
+  },
+  {
+    "brokenLoadedImages": [],
+    "csp": true,
+    "height": 720,
+    "overflow": false,
+    "path": "/decks",
+    "width": 1280
+  },
+  {
+    "brokenLoadedImages": [],
+    "csp": true,
+    "height": 720,
+    "overflow": false,
+    "path": "/match",
+    "width": 1280
+  },
+  {
+    "brokenLoadedImages": [],
+    "csp": true,
+    "height": 720,
+    "overflow": false,
+    "path": "/profile",
+    "width": 1280
+  },
+  {
+    "brokenLoadedImages": [],
+    "csp": true,
+    "height": 720,
+    "overflow": false,
+    "path": "/leaderboard",
+    "width": 1280
+  },
+  {
+    "brokenLoadedImages": [],
+    "csp": true,
+    "height": 720,
+    "overflow": false,
+    "path": "/settings",
+    "width": 1280
+  },
+  {
+    "brokenLoadedImages": [],
+    "csp": true,
+    "height": 900,
+    "overflow": false,
+    "path": "/",
+    "width": 1440
+  },
+  {
+    "brokenLoadedImages": [],
+    "csp": true,
+    "height": 900,
+    "overflow": false,
+    "path": "/collection",
+    "width": 1440
+  },
+  {
+    "brokenLoadedImages": [],
+    "csp": true,
+    "height": 900,
+    "overflow": false,
+    "path": "/decks",
+    "width": 1440
+  },
+  {
+    "brokenLoadedImages": [],
+    "csp": true,
+    "height": 900,
+    "overflow": false,
+    "path": "/match",
+    "width": 1440
+  },
+  {
+    "brokenLoadedImages": [],
+    "csp": true,
+    "height": 900,
+    "overflow": false,
+    "path": "/profile",
+    "width": 1440
+  },
+  {
+    "brokenLoadedImages": [],
+    "csp": true,
+    "height": 900,
+    "overflow": false,
+    "path": "/leaderboard",
+    "width": 1440
+  },
+  {
+    "brokenLoadedImages": [],
+    "csp": true,
+    "height": 900,
+    "overflow": false,
+    "path": "/settings",
+    "width": 1440
+  }
+]
